@@ -1,26 +1,65 @@
 'use client';
-import SmartImage from '@/components/SmartImage';
-import { AnimatedBackground } from '@/components/animated-background';
-import { GlassCard } from '@/components/glass-card';
-import { Navigation } from '@/components/navigation';
-import { Button } from '@/components/ui/button';
+
+import { Reveal, Stagger, StaggerItem } from '@/components/motion';
+import { PageHeader, SectionHeading } from '@/components/site/sections';
 import { socialMedia, teamContacts } from '@/data/index';
-import { Mail, Send, ExternalLink, Linkedin } from 'lucide-react';
+import { CHAPTER_EMAIL } from '@/lib/events';
+import { cn } from '@/lib/utils';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, CheckCircle2, Clock, Linkedin, Mail, MapPin, Send } from 'lucide-react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { useRef, useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+
+const subjects = [
+	'General Inquiry',
+	'Membership Question',
+	'Event Information',
+	'Technical Support',
+	'Partnership Opportunity',
+	'Other',
+];
+
+function Field({
+	label,
+	index,
+	children,
+	className,
+}: {
+	label: string;
+	index: string;
+	children: React.ReactNode;
+	className?: string;
+}) {
+	return (
+		<label
+			className={cn(
+				'group block border-b border-border pb-3 transition-colors focus-within:border-primary',
+				className
+			)}
+		>
+			<span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground transition-colors group-focus-within:text-primary">
+				<span>{index}</span>
+				{label}
+			</span>
+			{children}
+		</label>
+	);
+}
+
+const inputCls =
+	'mt-2 w-full bg-transparent text-lg outline-none placeholder:text-muted-foreground/50 focus:outline-none';
 
 export default function ContactContent() {
 	const [origin, setOrigin] = useState<string | null>(null);
+	const [subject, setSubject] = useState(subjects[0]);
 	const successRef = useRef<HTMLDivElement>(null);
 	const searchParams = useSearchParams();
 	const success = searchParams.get('success');
+
 	useEffect(() => {
 		if (success && successRef.current) {
-			successRef.current.scrollIntoView({
-				behavior: 'smooth',
-				block: 'center',
-			});
+			successRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
 		}
 	}, [success]);
 
@@ -30,380 +69,305 @@ export default function ContactContent() {
 
 	return (
 		<>
-			{/* Hero Section */}
-			<section className="py-20 px-4 sm:px-6 lg:px-8 relative">
-				<div className="absolute inset-x-0 top-0 h-96 bg-gradient-to-br from-blue-500/20 via-teal-500/20 to-transparent blur-3xl animate-pulse" />
+			<PageHeader
+				path="contact"
+				index="07"
+				title="Let's talk."
+				highlight={['talk']}
+				description="Questions, suggestions, a talk you'd like to give or a collaboration in mind, we'd love to hear from you."
+			/>
 
-				<div className="max-w-4xl mx-auto text-center relative">
-					<div className="animate-in slide-in-from-bottom-10 duration-1000">
-						<h1 className="text-4xl lg:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
-							Get in Touch
-						</h1>
-						<p className="text-xl text-muted-foreground leading-relaxed">
-							Have questions, suggestions, or want to collaborate? We'd love to hear
-							from you.
-						</p>
-					</div>
-				</div>
-			</section>
-
-			{/* Contact Form */}
-			<section className="py-16 px-4 sm:px-6 lg:px-8">
-				<div className="max-w-4xl mx-auto">
-					<div className="text-center mb-12 animate-in slide-in-from-bottom-10 duration-1000 delay-200">
-						<h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
-							Send Us a Message
-						</h2>
-						<p className="text-lg text-muted-foreground">
-							Fill out the form below and we'll get back to you as soon as possible.
-						</p>
-					</div>
-
-					<div className="animate-in slide-in-from-bottom-10 duration-1000 delay-400">
-						<GlassCard className="p-8 relative overflow-hidden">
-							<div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-teal-500/5 to-transparent" />
-
-							<form
-								action="https://formsubmit.co/23bc0cd5c33a9c0daea94ff147ec5183"
-								method="POST"
-								className="relative space-y-6"
-							>
-								<input type="hidden" name="_captcha" value="false" />
-								<input
-									type="hidden"
-									name="_next"
-									value={`${origin}/contact?success=true`}
-								/>
-								<input
-									type="hidden"
-									name="_subject"
-									value="New Contact Form Submission - ACM HITK"
-								/>
-								<input type="text" name="_honey" style={{ display: 'none' }} />
-								<div className="grid md:grid-cols-2 gap-6">
-									<div>
-										<label className="block text-sm font-medium mb-2">
-											Full Name
-										</label>
-										<input
-											type="text"
-											className="w-full px-4 py-3 rounded-lg bg-background/50 border border-border/50 focus:border-primary/50 focus:ring-2 focus:ring-primary/20 transition-all duration-200"
-											placeholder="Enter your full name"
-											name="name"
-											required
-										/>
-									</div>
-									<div>
-										<label className="block text-sm font-medium mb-2">
-											Email Address
-										</label>
-										<input
-											type="email"
-											className="w-full px-4 py-3 rounded-lg bg-background/50 border border-border/50 focus:border-primary/50 focus:ring-2 focus:ring-primary/20 transition-all duration-200"
-											placeholder="Enter your email"
-											name="email"
-											required
-										/>
-									</div>
-								</div>
-								<div className="grid md:grid-cols-2 gap-6">
-									<div>
-										<label className="block text-sm font-medium mb-2">
-											Phone Number
-										</label>
-										<input
-											type="tel"
-											className="w-full px-4 py-3 rounded-lg bg-background/50 border border-border/50 focus:border-primary/50 focus:ring-2 focus:ring-primary/20 transition-all duration-200"
-											placeholder="Enter your phone number"
-											name="phone"
-											pattern="[0-9]{10}"
-											title="Enter a valid 10-digit phone number"
-											required
-										/>
-									</div>
-									<div>
-										<label className="block text-sm font-medium mb-2">
-											Subject
-										</label>
-										<select
-											className="w-full px-4 py-3 rounded-lg bg-background/50 border border-border/50 focus:border-primary/50 focus:ring-2 focus:ring-primary/20 transition-all duration-200"
-											name="subject"
-											required
+			{/* Form + info */}
+			<section className="container-page py-24 md:py-28">
+				<div className="grid gap-16 lg:grid-cols-[1fr_1.4fr]">
+					<div>
+						<SectionHeading
+							index="01"
+							eyebrow="Write to us"
+							title="Send a message."
+							highlight={['message']}
+							description="Fill out the form and we'll get back to you as soon as possible."
+							className="md:mb-10 md:block"
+						/>
+						<Reveal delay={0.1} className="space-y-6">
+							{[
+								{
+									icon: Mail,
+									label: 'Email',
+									value: (
+										<a
+											href={`mailto:${CHAPTER_EMAIL}`}
+											className="link-underline break-all"
 										>
-											<option value="General Inquiry">General Inquiry</option>
-											<option value="Membership Question">
-												Membership Question
-											</option>
-											<option value="Event Information">
-												Event Information
-											</option>
-											<option value="Technical Support">
-												Technical Support
-											</option>
-											<option value="Partnership Opportunity">
-												Partnership Opportunity
-											</option>
-											<option value="Other">Other</option>
-										</select>
+											{CHAPTER_EMAIL}
+										</a>
+									),
+								},
+								{
+									icon: Clock,
+									label: 'Response time',
+									value: 'Usually within 24–48 hours · Mon–Fri, 10 AM – 5 PM',
+								},
+								{
+									icon: MapPin,
+									label: 'Find us',
+									value: (
+										<>
+											Department of Computer Science & Engineering, Heritage
+											Institute of Technology
+											<span className="mt-1 block font-normal text-muted-foreground">
+												994 Madurdaha, Chowbaga Road, Anandapur, PO: East
+												Kolkata Township, Kolkata 700 107
+											</span>
+										</>
+									),
+								},
+							].map((r) => (
+								<div key={r.label} className="flex gap-4">
+									<span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground">
+										<r.icon className="h-4 w-4" />
+									</span>
+									<div>
+										<p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+											{r.label}
+										</p>
+										<p className="mt-1 font-medium">{r.value}</p>
 									</div>
 								</div>
-								<div>
-									<label className="block text-sm font-medium mb-2">
-										Message
-									</label>
-									<textarea
-										rows={6}
-										className="w-full px-4 py-3 rounded-lg bg-background/50 border border-border/50 focus:border-primary/50 focus:ring-2 focus:ring-primary/20 transition-all duration-200 resize-none"
-										placeholder="Tell us how we can help you..."
-										name="message"
+							))}
+						</Reveal>
+					</div>
+
+					<Reveal delay={0.15}>
+						<form
+							action="https://formsubmit.co/23bc0cd5c33a9c0daea94ff147ec5183"
+							method="POST"
+							className="relative rounded-3xl border border-border bg-card p-6 sm:p-10"
+						>
+							<input type="hidden" name="_captcha" value="false" />
+							<input
+								type="hidden"
+								name="_next"
+								value={`${origin}/contact?success=true`}
+							/>
+							<input
+								type="hidden"
+								name="_subject"
+								value="New Contact Form Submission - Heritage Institute of Technology ACM Student Chapter"
+							/>
+							<input
+								type="text"
+								name="_honey"
+								style={{ display: 'none' }}
+								tabIndex={-1}
+								autoComplete="off"
+							/>
+							<input type="hidden" name="subject" value={subject} />
+
+							<div className="grid gap-8 sm:grid-cols-2">
+								<Field label="Full name" index="01">
+									<input
+										type="text"
+										name="name"
 										required
-									></textarea>
-								</div>
-								{/* <div className="flex items-center space-x-3">
-                    <input
-                      type="checkbox"
-                      id="newsletter"
-                      className="w-4 h-4 text-primary bg-background/50 border-border/50 rounded focus:ring-primary/20"
-                    />
-                    <label htmlFor="newsletter" className="text-sm text-muted-foreground">
-                      Subscribe to our newsletter for updates and events
-                    </label>
-                  </div> */}
-								<Button
-									type="submit"
-									size="lg"
-									className="w-full bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700"
-								>
-									Send Message
-									<Send className="ml-2 h-4 w-4" />
-								</Button>
-								<div ref={successRef}>
-									{success && (
-										<GlassCard className="mb-6 p-4 text-green-600 text-center">
-											Message sent successfully. We’ll get back to you soon.
-										</GlassCard>
-									)}
-								</div>
-							</form>
-						</GlassCard>
-					</div>
-				</div>
-			</section>
-
-			{/* Team Contacts */}
-			<section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-transparent to-muted/20">
-				<div className="max-w-7xl mx-auto">
-					<div className="text-center mb-12 animate-in slide-in-from-bottom-10 duration-1000 delay-200">
-						<h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
-							Contact Our Team
-						</h2>
-						<p className="text-lg text-muted-foreground">
-							Reach out directly to our leadership team for specific inquiries.
-						</p>
-					</div>
-
-					<div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-						{teamContacts.map((member, index) => (
-							<div
-								key={index}
-								className="animate-in slide-in-from-bottom-10 duration-1000"
-								style={{ animationDelay: `${(index + 1) * 150}ms` }}
-							>
-								<GlassCard className="p-6 h-full group relative overflow-hidden transition-all duration-500 hover:shadow-xl hover:shadow-blue-500/10 dark:shadow-blue-500/5">
-									{/* Gradient Overlay */}
-									<div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-teal-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-									{/* Glow Effect */}
-									<div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-transparent rounded-xl opacity-0 group-hover:opacity-100 -z-10 blur-xl transition-opacity duration-500" />
-
-									<div className="relative z-10 flex flex-col items-center h-full">
-										{/* Avatar with Hover Effect */}
-										<div className="relative mb-7 group-hover:scale-105 transition-transform duration-500">
-											<div className="absolute inset-0 bg-gradient-to-br from-blue-500 to-teal-500 rounded-full blur-md opacity-0 group-hover:opacity-70 transition-opacity duration-500" />
-											<div className="relative w-44 h-44 rounded-full overflow-hidden border-2 border-white/20 shadow-lg group-hover:border-blue-500/30 transition-all duration-500">
-												<SmartImage
-													src={member.image}
-													alt={member.name}
-													className="object-cover"
-													sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-												/>
-											</div>
-										</div>
-
-										{/* Member Info */}
-										<div className="text-center flex-1 flex flex-col">
-											<h3 className="text-xl font-bold bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
-												{member.name}
-											</h3>
-											<p className="text-primary font-medium mb-4">
-												{member.role}
-											</p>
-											<div className="flex gap-3 justify-center w-full">
-												<Button
-													asChild
-													variant="outline"
-													size="sm"
-													className="group/button flex-1 bg-white/5 hover:bg-blue-500/10 hover:border-blue-500/30 transition-all"
-												>
-													<a
-														href={`mailto:${member.email}`}
-														className="flex items-center justify-center gap-2"
-													>
-														<Mail className="h-4 w-4 text-blue-400 group-hover/button:text-blue-500 transition-colors" />
-														<span className="text-sm">Email</span>
-													</a>
-												</Button>
-
-												<Button
-													asChild
-													variant="outline"
-													size="sm"
-													className="group/button flex-1 bg-white/5 hover:bg-blue-500/10 hover:border-blue-500/30 transition-all"
-												>
-													<Link
-														href={member.linkedinUrl}
-														target="_blank"
-														rel="noopener noreferrer"
-														className="flex items-center justify-center gap-2"
-													>
-														<Linkedin className="h-4 w-4 text-blue-400 group-hover/button:text-blue-500 transition-colors" />
-														<span className="text-sm">Message</span>
-													</Link>
-												</Button>
-											</div>
-										</div>
-									</div>
-								</GlassCard>
-							</div>
-						))}
-					</div>
-				</div>
-			</section>
-
-			{/* Social Media */}
-			<section className="py-16 px-4 sm:px-6 lg:px-8">
-				<div className="max-w-7xl mx-auto">
-					<div className="text-center mb-12 animate-in slide-in-from-bottom-10 duration-1000 delay-200">
-						<h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
-							Follow Us on Social Media
-						</h2>
-						<p className="text-lg text-muted-foreground">
-							Stay connected and updated with our latest activities and announcements.
-						</p>
-					</div>
-
-					<div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-						{socialMedia.map((social, index) => (
-							<div
-								key={index}
-								className="animate-in slide-in-from-bottom-10 duration-1000"
-								style={{ animationDelay: `${(index + 1) * 100}ms` }}
-							>
-								<GlassCard className="p-6 text-center group relative overflow-hidden cursor-pointer">
-									<div
-										className={`absolute inset-0 bg-gradient-to-br ${social.color} opacity-5 group-hover:opacity-10 transition-opacity duration-300`}
+										placeholder="Ada Lovelace"
+										className={inputCls}
 									/>
-
-									<Link href={social.url} className="relative block">
-										<div className="relative">
-											<div
-												className={`w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300`}
-											>
-												<social.icon className="h-6 w-6" />
-											</div>
-										</div>
-
-										<h3 className="text-lg font-bold mb-2">{social.name}</h3>
-										<p className="text-xs text-muted-foreground leading-relaxed">
-											{social.description}
-										</p>
-
-										<Button
-											variant="ghost"
-											size="sm"
-											className="mt-4 group-hover:bg-primary/10"
-										>
-											{social.name === 'Youtube' ? 'Subscribe' : 'Follow'}
-											<ExternalLink className="ml-2 h-3 w-3" />
-										</Button>
-									</Link>
-								</GlassCard>
+								</Field>
+								<Field label="Email" index="02">
+									<input
+										type="email"
+										name="email"
+										required
+										placeholder="you@example.com"
+										className={inputCls}
+									/>
+								</Field>
+								<Field label="Phone" index="03" className="sm:col-span-2">
+									<input
+										type="tel"
+										name="phone"
+										required
+										pattern="[0-9]{10}"
+										title="Enter a valid 10-digit phone number"
+										placeholder="10-digit mobile number"
+										className={inputCls}
+									/>
+								</Field>
 							</div>
-						))}
-					</div>
+
+							<div className="mt-8">
+								<p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+									<span className="mr-2">04</span>What&apos;s it about?
+								</p>
+								<div
+									className="mt-3 flex flex-wrap gap-2"
+									role="radiogroup"
+									aria-label="Subject"
+								>
+									{subjects.map((s) => (
+										<button
+											key={s}
+											type="button"
+											role="radio"
+											aria-checked={subject === s}
+											onClick={() => setSubject(s)}
+											className={cn(
+												'rounded-full border px-4 py-2 text-sm transition-all duration-300',
+												subject === s
+													? 'border-primary bg-primary text-primary-foreground'
+													: 'border-border text-muted-foreground hover:border-foreground hover:text-foreground'
+											)}
+										>
+											{s}
+										</button>
+									))}
+								</div>
+							</div>
+
+							<Field label="Message" index="05" className="mt-8">
+								<textarea
+									name="message"
+									rows={5}
+									required
+									placeholder="Tell us how we can help…"
+									className={cn(inputCls, 'resize-none')}
+								/>
+							</Field>
+
+							<button
+								type="submit"
+								className="group mt-10 inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-foreground text-sm font-medium text-background transition-colors hover:bg-primary hover:text-primary-foreground"
+							>
+								Send message
+								<Send className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
+							</button>
+
+							<div ref={successRef}>
+								<AnimatePresence>
+									{success && (
+										<motion.div
+											initial={{ opacity: 0, y: 10 }}
+											animate={{ opacity: 1, y: 0 }}
+											className="mt-6 flex items-center gap-3 rounded-2xl border border-primary bg-accent p-4 text-sm text-accent-foreground"
+										>
+											<CheckCircle2 className="h-5 w-5 shrink-0" />
+											Message sent successfully. We&apos;ll get back to you
+											soon.
+										</motion.div>
+									)}
+								</AnimatePresence>
+							</div>
+						</form>
+					</Reveal>
 				</div>
 			</section>
 
-			{/* FAQ Section */}
-			<section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-transparent to-muted/20">
-				<div className="max-w-4xl mx-auto">
-					<div className="text-center mb-12 animate-in slide-in-from-bottom-10 duration-1000 delay-200">
-						<h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
-							Quick Answers
-						</h2>
-						<p className="text-lg text-muted-foreground">
-							Common questions and their answers to help you quickly.
-						</p>
-					</div>
-
-					<div className="animate-in slide-in-from-bottom-10 duration-1000 delay-400">
-						<GlassCard className="p-8 relative overflow-hidden">
-							<div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-teal-500/5 to-transparent" />
-
-							<div className="relative grid md:grid-cols-2 gap-8">
-								<div>
-									<h3 className="text-lg font-semibold mb-4">
-										General Information
-									</h3>
-									<div className="space-y-3 text-sm">
-										<p>
-											<strong>Response Time:</strong> We typically respond
-											within 24-48 hours
-										</p>
-										<p>
-											<strong>Best Time to message:</strong> Monday-Friday, 10
-											AM - 5 PM
-										</p>
-										<p>
-											<strong>Office Location:</strong> Department of Computer
-											Science and Engineering, HITK
-										</p>
-									</div>
+			{/* Team contacts */}
+			<section className="border-y border-border bg-secondary/50">
+				<div className="container-page py-24 md:py-28">
+					<SectionHeading
+						index="02"
+						eyebrow="Direct lines"
+						title="Reach the core team."
+						highlight={['core']}
+						description="For specific inquiries, contact our leadership directly."
+					/>
+					<Stagger className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+						{teamContacts.map((m) => (
+							<StaggerItem key={m.name} className="group">
+								<div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-muted">
+									{/* eslint-disable-next-line @next/next/no-img-element */}
+									<img
+										src={m.image}
+										alt={m.name}
+										loading="lazy"
+										className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+									/>
 								</div>
-
-								<div>
-									<h3 className="text-lg font-semibold mb-4">Quick Links</h3>
-									<div className="space-y-2">
-										<Button
-											asChild
-											variant="ghost"
-											size="sm"
-											className="w-full justify-start"
-										>
-											<Link href="/join">Membership Application</Link>
-										</Button>
-										<Button
-											asChild
-											variant="ghost"
-											size="sm"
-											className="w-full justify-start"
-										>
-											<Link href="/events">Upcoming Events</Link>
-										</Button>
-										<Button
-											asChild
-											variant="ghost"
-											size="sm"
-											className="w-full justify-start"
-										>
-											<Link href="/about">About ACM HITK</Link>
-										</Button>
-									</div>
+								<h3 className="mt-4 font-display text-lg font-semibold tracking-tight">
+									{m.name}
+								</h3>
+								<p className="font-mono text-[11px] uppercase tracking-[0.14em] text-primary">
+									{m.role}
+								</p>
+								<div className="mt-4 flex gap-2">
+									<a
+										href={`mailto:${m.email}`}
+										className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-border py-2 text-sm transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+									>
+										<Mail className="h-4 w-4" /> Email
+									</a>
+									<a
+										href={
+											m.linkedinUrl.startsWith('http')
+												? m.linkedinUrl
+												: `https://${m.linkedinUrl}`
+										}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-border py-2 text-sm transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+									>
+										<Linkedin className="h-4 w-4" /> LinkedIn
+									</a>
 								</div>
-							</div>
-						</GlassCard>
-					</div>
+							</StaggerItem>
+						))}
+					</Stagger>
 				</div>
+			</section>
+
+			{/* Social */}
+			<section className="container-page py-24 md:py-28">
+				<SectionHeading
+					index="03"
+					eyebrow="Elsewhere"
+					title="Follow along."
+					highlight={['along']}
+					description="Stay connected with our latest activities and announcements."
+				/>
+				<Stagger className="border-t border-border">
+					{socialMedia.map((s, i) => (
+						<StaggerItem key={s.name}>
+							<a
+								href={s.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="group relative flex items-center gap-6 overflow-hidden border-b border-border py-6 md:py-8"
+							>
+								<span className="absolute inset-0 origin-bottom scale-y-0 bg-foreground transition-transform duration-500 ease-out group-hover:scale-y-100" />
+								<span className="relative font-mono text-xs text-muted-foreground transition-colors group-hover:text-background/60 md:pl-4">
+									0{i + 1}
+								</span>
+								<s.icon className="relative h-6 w-6 shrink-0 transition-colors group-hover:text-background" />
+								<span className="relative font-display text-3xl font-semibold tracking-tight transition-all duration-500 group-hover:translate-x-2 group-hover:text-background md:text-5xl">
+									{s.name}
+								</span>
+								<span className="relative ml-auto hidden max-w-sm text-sm text-muted-foreground transition-colors group-hover:text-background/70 md:block">
+									{s.description}
+								</span>
+								<ArrowUpRight className="relative h-6 w-6 shrink-0 transition-all duration-500 group-hover:rotate-45 group-hover:text-background md:mr-4" />
+							</a>
+						</StaggerItem>
+					))}
+				</Stagger>
+
+				<Reveal className="mt-16 flex flex-wrap gap-3">
+					{[
+						{ label: 'Membership', href: '/join' },
+						{ label: 'Events', href: '/events' },
+						{ label: 'About the chapter', href: '/about' },
+					].map((l) => (
+						<Link
+							key={l.href}
+							href={l.href}
+							className="group inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm transition-colors hover:border-foreground"
+						>
+							{l.label}
+							<ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+						</Link>
+					))}
+				</Reveal>
 			</section>
 		</>
 	);

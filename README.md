@@ -50,11 +50,11 @@ sharp --input "png,jpg,jpeg files" \
 Example:
 
 ```sh
-sharp --input "public/Events/*.{png,jpeg,jpg}" \
+sharp --input "public/originals/event-banners/*.{png,jpeg,jpg}" \
   --autoOrient \
   --format webp \
   --quality 70 \
-  --output public/Events/webp
+  --output public/webp/event-banners
 ```
 
 - After this use the smaller sized webp images in appropriate places.
@@ -65,72 +65,38 @@ Notes
 - Always use `--input` when converting multiple files
 - Quote glob patterns to avoid shell (zsh) expansion issues
 
-### Batch convert images to WebP and archive originals
-
-These commands are used to optimize image assets before building the static site.
-
-They:
-
-- Convert all JPG/JPEG/PNG images to .webp
-- Store WebP files alongside images (in a webp/ subfolder)
-- Move original images out of the build to assets/originals/
-
-#### Convert all images to WebP (recursively)
+### Image folders
 
 ```sh
-find path-to-images -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" \) \
-| while IFS= read -r img; do
-    dir="$(dirname "$img")"
-    base="$(basename "${img%.*}")"
-    mkdir -p "$dir/webp"
+public/
+  originals/        # full-size JPG/PNG sources, git-ignored (kept locally only)
+  webp/             # optimised images used by the site
+    event-banners/  # event posters (bannerImages)
+    events/         # event and meet photos, grouped by year folder
+    general/        # logo, about page and other pictures
+    past-members/
+    team/           # current members
+```
 
-    sharp \
-      --input "$img" \
-      --autoOrient \
-      --format webp \
-      --quality 70 \
-      --output "$dir/webp/$base.webp"
+`originals/` mirrors the folders inside `webp/`. Event photos in `data/events.ts`
+and `data/albums.ts` use `photos.folder` relative to `public/webp/events/`.
+
+Because `originals/` sits inside `public/`, a local `next build` copies it into the
+output too. Move it aside first if you deploy a locally built folder.
+
+### Batch convert originals to WebP
+
+```sh
+find public/originals -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" \) \
+| while IFS= read -r img; do
+    rel="${img#public/originals/}"
+    out="public/webp/${rel%.*}.webp"
+    mkdir -p "$(dirname "$out")"
+    sharp --input "$img" --autoOrient --format webp --quality 70 --output "$out"
 done
 ```
 
-Notes:
-
-- Handles paths with spaces safely
-- Preserves original filenames
-- Creates a webp/ folder inside each image directory
-- Safe to re-run (idempotent)
-
-Optional resize (recommended for galleries):
-
-```sh
---resize 1600
-```
-
-Insert it before --format webp if needed.
-
-#### Move original images out of public/
-
-```sh
-find path-to-images -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" \) \
-| while IFS= read -r img; do
-    rel="${img#public/}"
-    mkdir -p "assets/originals/$(dirname "$rel")"
-    mv "$img" "assets/originals/$rel"
-done
-```
-
-##### Result
-
-```sh
-public/           → contains only optimized .webp files
-assets/originals/ → contains original JPG/PNG files (same structure)
-```
-
-#### Verify cleanup (should return nothing)
-
-```sh
-find public -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" \)
-```
+Optional resize (recommended for galleries): add `--resize 1600` before `--format webp`.
 
 #### Rebuild after optimization
 

@@ -1,77 +1,145 @@
-import { GlassCard } from '@/components/glass-card';
-import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
-import Link from 'next/link';
+'use client';
+
+import { Marquee, Reveal, Stagger, StaggerItem } from '@/components/motion';
+import { ButtonLink, SectionHeading } from '@/components/site/sections';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { Mic2, Trophy, Users, Wrench } from 'lucide-react';
+import { useRef } from 'react';
+
+const ticker = [
+	'Tech Talks',
+	'Workshops',
+	'Tech Quizzes',
+	'Hackathons',
+	'Industry Sessions',
+	'Debates',
+	'Research',
+	'Fests',
+];
+
+const pillars = [
+	{
+		icon: Mic2,
+		title: 'Talks & lectures',
+		body: 'Researchers, faculty and industry engineers on what they are building and why it matters.',
+	},
+	{
+		icon: Wrench,
+		title: 'Hands-on workshops',
+		body: 'Sessions where you leave with something that runs, not just slides.',
+	},
+	{
+		icon: Trophy,
+		title: 'Competitions',
+		body: 'Brainstorm, TechTussle, Ideapolis and more, high-energy contests that reward sharp thinking.',
+	},
+	{
+		icon: Users,
+		title: 'Community',
+		body: 'Peers, seniors and alumni who help each other grow long after the event ends.',
+	},
+];
+
+export function Ticker() {
+	return (
+		<div className="border-b border-border bg-foreground py-5 text-background">
+			<Marquee duration={45}>
+				{ticker.map((t) => (
+					<span key={t} className="flex items-center">
+						<span className="px-8 font-display text-3xl font-semibold tracking-tight md:text-5xl">
+							{t}
+						</span>
+						<span className="h-3 w-3 rotate-45 bg-primary md:h-4 md:w-4" />
+					</span>
+				))}
+			</Marquee>
+		</div>
+	);
+}
 
 const AboutUs = () => {
-	return (
-		<section className="py-20 px-4 sm:px-6 lg:px-8">
-			<div className="max-w-7xl mx-auto">
-				<GlassCard className="p-8 lg:p-12">
-					<div className="grid lg:grid-cols-2 gap-12 items-center">
-						<div>
-							<h2 className="text-3xl lg:text-4xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
-								What is ACM HITK?
-							</h2>
-							<p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-								We are the student chapter of the Association for Computing
-								Machinery at Heritage Institute of Technology. Our mission is to
-								create an inclusive environment where students can explore
-								cutting-edge technologies, develop professional skills, and build
-								lasting connections in the computing community.
-							</p>
-							<p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-								Through workshops, hackathons, guest lectures, and collaborative
-								projects, we empower our members to become innovative leaders in the
-								ever-evolving world of technology.
-							</p>
-							<Button asChild variant="outline" size="lg" className="group">
-								<Link href="/about">
-									Learn More About Us
-									<ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-								</Link>
-							</Button>
-						</div>
+	const imgRef = useRef<HTMLDivElement>(null);
+	const { scrollYProgress } = useScroll({ target: imgRef, offset: ['start end', 'end start'] });
+	const imgY = useTransform(scrollYProgress, [0, 1], ['-8%', '8%']);
 
-						<div className="relative">
-							<div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-teal-500/20 rounded-2xl blur-2xl" />
-							<GlassCard className="relative p-8">
-								<h3 className="text-lg font-semibold text-center mb-6 bg-gradient-to-r from-blue-500 to-teal-500 bg-clip-text text-transparent">
-									Our Impact
-								</h3>
-								<div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-									<div className="flex flex-col items-center p-4 rounded-lg bg-background/50 dark:bg-foreground/5 hover:bg-foreground/5 dark:hover:bg-foreground/10 transition-colors">
-										<div className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
-											100+
-										</div>
-										<div className="text-sm text-muted-foreground mt-1">
-											Members
-										</div>
-									</div>
-									<div className="flex flex-col items-center p-4 rounded-lg bg-background/50 dark:bg-foreground/5 hover:bg-foreground/5 dark:hover:bg-foreground/10 transition-colors">
-										<div className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
-											12+
-										</div>
-										<div className="text-sm text-muted-foreground mt-1">
-											Seminars
-										</div>
-									</div>
-									<div className="flex flex-col items-center p-4 rounded-lg bg-background/50 dark:bg-foreground/5 hover:bg-foreground/5 dark:hover:bg-foreground/10 transition-colors">
-										<div className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
-											7+
-										</div>
-										<div className="text-sm text-muted-foreground mt-1">
-											Workshops
-										</div>
-									</div>
-								</div>
-								<p className="text-xs text-center text-muted-foreground mt-4">
-									And counting! Join our growing community.
-								</p>
-							</GlassCard>
-						</div>
+	return (
+		<section id="about" className="container-page scroll-mt-24 py-24 md:py-32">
+			<SectionHeading
+				index="01"
+				eyebrow="Who we are"
+				title="A local chapter of the world's largest computing society."
+				highlight={['computing']}
+				action={
+					<ButtonLink href="/about" variant="outline">
+						More about us
+					</ButtonLink>
+				}
+			/>
+
+			<div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+				<Reveal className="relative">
+					<div
+						aria-hidden
+						className="absolute -bottom-4 -right-4 h-full w-full rounded-3xl border-2 border-primary"
+					/>
+					<div
+						ref={imgRef}
+						className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-border bg-muted lg:aspect-[4/5]"
+					>
+						<motion.img
+							src="/webp/general/about-us-img0.webp"
+							alt="Members of the Heritage Institute of Technology ACM Student Chapter"
+							style={{ y: imgY, scale: 1.18 }}
+							className="h-full w-full object-cover"
+						/>
 					</div>
-				</GlassCard>
+					<div className="absolute -left-3 top-8 rounded-2xl border border-border bg-background px-4 py-3 shadow-sm md:-left-8">
+						<p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+							Founded
+						</p>
+						<p className="font-display text-lg font-semibold">18 · 12 · 2011</p>
+					</div>
+				</Reveal>
+
+				<div className="flex flex-col justify-center">
+					<Reveal>
+						<p className="text-xl leading-relaxed text-foreground md:text-2xl">
+							We are the student chapter of the Association for Computing Machinery at
+							Heritage Institute of Technology, an inclusive space to explore
+							cutting-edge technology, sharpen professional skills and build lasting
+							connections in computing.
+						</p>
+					</Reveal>
+					<Reveal delay={0.1}>
+						<p className="mt-6 leading-relaxed text-muted-foreground">
+							Through workshops, competitions, guest lectures and collaborative
+							projects, we help members grow into thoughtful engineers and leaders in
+							an ever-evolving field.
+						</p>
+					</Reveal>
+
+					<Stagger className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
+						{pillars.map((p, i) => (
+							<StaggerItem
+								key={p.title}
+								className="group bg-background p-6 transition-colors duration-300 hover:bg-foreground hover:text-background"
+							>
+								<div className="flex items-center justify-between">
+									<p.icon className="h-5 w-5 text-primary" />
+									<span className="font-mono text-[11px] text-muted-foreground group-hover:text-background/60">
+										0{i + 1}
+									</span>
+								</div>
+								<h3 className="mt-6 font-display text-lg font-semibold">
+									{p.title}
+								</h3>
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground group-hover:text-background/70">
+									{p.body}
+								</p>
+							</StaggerItem>
+						))}
+					</Stagger>
+				</div>
 			</div>
 		</section>
 	);

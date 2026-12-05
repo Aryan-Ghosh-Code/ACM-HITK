@@ -129,4 +129,7 @@ yarn-error.log*
 .env.test
 
 /Dump
+# Full-size source images: kept locally only
+/public/originals/
 /assets
+/.claude

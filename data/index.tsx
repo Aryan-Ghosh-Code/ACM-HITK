@@ -1,3 +1,4 @@
+import { albums } from './albums';
 import { upcomingEvents, pastEvents } from './events';
 import { pastMembers } from './pastMembers';
 import { currentTeam, teamContacts } from './team';
@@ -9,12 +10,12 @@ import {
 	Lightbulb,
 	Linkedin,
 	Github,
-	Facebook,
-	Youtube,
+	// Facebook,
+	// Youtube,
 	BookOpenText,
 } from 'lucide-react';
 
-export { upcomingEvents, pastEvents, currentTeam, teamContacts, pastMembers };
+export { upcomingEvents, pastEvents, albums, currentTeam, teamContacts, pastMembers };
 
 export const faqs = [
 	{
@@ -30,7 +31,8 @@ export const faqs = [
 		answer: 'Practice data structures and algorithms on platforms like LeetCode and HackerRank. Study system design concepts, practice coding on a whiteboard, and prepare for behavioral questions.',
 	},
 	{
-		question: 'What are the benefits of joining ACM HITK?',
+		question:
+			'What are the benefits of joining Heritage Institute of Technology ACM Student Chapter?',
 		answer: "Members get access to exclusive workshops, networking opportunities, mentorship programs, career guidance, and hands-on project experience. You'll also be part of a supportive community of like-minded peers.",
 	},
 	{
@@ -162,56 +164,57 @@ export const socialMedia = [
 		description: 'Connect with us professionally and stay updated with career opportunities.',
 		color: 'from-blue-600 to-blue-700',
 	},
-	{
-		name: 'Facebook',
-		icon: Facebook,
-		url: 'https://www.facebook.com/acm.hitk',
-		description: 'Follow us for daily updates, event photos, and behind-the-scenes content.',
-		color: 'from-blue-500 to-cyan-500',
-	},
-	{
-		name: 'Youtube',
-		icon: Youtube,
-		url: 'https://www.youtube.com/channel/UCLulcFoKMpsi8xicaRIZunQ',
-		description: 'Follow us for daily updates, event photos, and behind-the-scenes content.',
-		color: 'from-pink-500 to-rose-500',
-	},
+	// Facebook and YouTube are hidden for now. Uncomment (and the icon imports above) to show them again.
+	// {
+	// 	name: 'Facebook',
+	// 	icon: Facebook,
+	// 	url: 'https://www.facebook.com/acm.hitk',
+	// 	description: 'Follow us for daily updates, event photos, and behind-the-scenes content.',
+	// 	color: 'from-blue-500 to-cyan-500',
+	// },
+	// {
+	// 	name: 'Youtube',
+	// 	icon: Youtube,
+	// 	url: 'https://www.youtube.com/channel/UCLulcFoKMpsi8xicaRIZunQ',
+	// 	description: 'Follow us for daily updates, event photos, and behind-the-scenes content.',
+	// 	color: 'from-pink-500 to-rose-500',
+	// },
 ];
 
 export const testimonials = [
 	{
 		name: 'Reshma Roychoudhuri',
-		image: '/past-members/webp/Reshma-Roychoudhuri.webp',
+		image: '/webp/past-members/Reshma-Roychoudhuri.webp',
 		role: 'Assistant Professor, Department of Computer Science and Engineering, HITK',
 		testimonial:
 			"ACM will always have a special place in my heart. The passion and hardwork of the past and current teams, and the quality of the talks sets it apart. I am hoping that the chapter increases it's reach and promotes inclusivity even more in the coming years.",
 	},
 	{
 		name: 'Swarnadeep Saha',
-		image: '/past-members/webp/Swarnadeep-Saha.webp',
+		image: '/webp/past-members/Swarnadeep-Saha.webp',
 		role: 'Mtech(CSE) Student at IIIT Hyderabad',
 		testimonial:
 			'Learned how to manage different aspects of event organization. Learned how to work closely with professors and other fellow students.',
 	},
 	{
 		name: 'Rajarshi Saha',
-		image: '/past-members/webp/Rajarshi-Saha.webp',
+		image: '/webp/past-members/Rajarshi-Saha.webp',
 		role: 'Associate Software Engineer, EY GDS',
 		testimonial:
-			'I had a great time being a part of the HITK ACM Student Chapter, and I hope the current members enjoy their journey and gain valuable experiences during their tenure. Take the chapter to greater heights, and organize as many events as possible. Wishing you guys all the best!',
+			'I had a great time being a part of the Heritage Institute of Technology ACM Student Chapter, and I hope the current members enjoy their journey and gain valuable experiences during their tenure. Take the chapter to greater heights, and organize as many events as possible. Wishing you guys all the best!',
 	},
 	{
 		name: 'Upasana Roy',
-		image: '/past-members/webp/Upasana-Roy.webp',
+		image: '/webp/past-members/Upasana-Roy.webp',
 		role: 'SDE 1, Cozeva - Applied Research Works India Private Limited',
 		testimonial:
-			'Being part of the HITK ACM Student Chapter was an incredible journey! Tech talks gave me the chance to interact with professors and researchers, to know the recent trends and developments in the industry and I even got to present my own ideas. From attending events to organizing events myself, the chapter helped me grow both technically and personally. If you’re a member, don’t hold back. Collaborate, lead, speak up, and make the most of every opportunity.',
+			'Being part of the Heritage Institute of Technology ACM Student Chapter was an incredible journey! Tech talks gave me the chance to interact with professors and researchers, to know the recent trends and developments in the industry and I even got to present my own ideas. From attending events to organizing events myself, the chapter helped me grow both technically and personally. If you’re a member, don’t hold back. Collaborate, lead, speak up, and make the most of every opportunity.',
 	},
 	{
 		name: 'Devjit Sarkar',
-		image: '/past-members/webp/Devjit-Sarkar.webp',
+		image: '/webp/past-members/Devjit-Sarkar.webp',
 		role: 'Summer Intern, Hyland',
 		testimonial:
-			'Being part of the HITK ACM Student Chapter was an overall positive and enriching experience. I had the opportunity to witness several inspiring talks and work alongside passionate peers. A fond memory that stands out is Brainstorm 2025, from collaboratively crafting challenging quiz questions to troubleshooting technical issues on the event day, the teamwork and energy were unforgettable. My advice to current members: stay curious, get involved, and make the most of every opportunity the chapter offers.',
+			'Being part of the Heritage Institute of Technology ACM Student Chapter was an overall positive and enriching experience. I had the opportunity to witness several inspiring talks and work alongside passionate peers. A fond memory that stands out is Brainstorm 2025, from collaboratively crafting challenging quiz questions to troubleshooting technical issues on the event day, the teamwork and energy were unforgettable. My advice to current members: stay curious, get involved, and make the most of every opportunity the chapter offers.',
 	},
 ];
