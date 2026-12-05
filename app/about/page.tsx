@@ -1,405 +1,353 @@
-import SmartImage from '@/components/SmartImage';
-import { AnimatedBackground } from '@/components/animated-background';
-import { GlassCard } from '@/components/glass-card';
-import { Navigation } from '@/components/navigation';
-import { Button } from '@/components/ui/button';
+import { Reveal, Stagger, StaggerItem } from '@/components/motion';
+import { DotField } from '@/components/site/DotField';
+import { CtaBand, PageHeader, SectionHeading } from '@/components/site/sections';
 import { goals } from '@/data';
-import { Target, Eye, BookOpen, Lightbulb, Handshake } from 'lucide-react';
-import Link from 'next/link';
+import { BookOpen, Eye, Handshake, Lightbulb, Target } from 'lucide-react';
+
+export const metadata = { title: 'About' };
+
+const base = '/webp/general';
+
+const patrons = [
+	{
+		img: 'PKAgarwal-CEO-KBT.webp',
+		name: 'Shri P. K. Agarwal',
+		lines: ['CEO', 'Kalyan Bharti Trust'],
+	},
+	{
+		img: 'Mr-BasabChaudhuri4-Principal.webp',
+		name: 'Prof. (Dr.) Basab Chaudhuri',
+		lines: ['Principal', 'Heritage Group of Institutions'],
+	},
+	{
+		img: 'Dr-Subhashis-Majumder.webp',
+		name: 'Prof. (Dr.) Subhashis Majumder',
+		lines: ['HOD, CSE Department', 'Dean UG Affairs, HITK'],
+		note: 'Co-founder of the chapter',
+	},
+	{
+		img: 'Dr-Partha-Basuchowdhuri.webp',
+		name: 'Prof. (Dr.) Partha Basuchowdhuri',
+		lines: ['Former Associate Professor, CSE', 'Heritage Institute of Technology'],
+		note: 'Co-founder of the chapter',
+	},
+];
+
+const values = [
+	'Innovation and creativity in problem-solving',
+	'Inclusivity and diversity in all our activities',
+	'Continuous learning and professional growth',
+	'Collaboration and teamwork',
+	'Ethical practices and social responsibility',
+	'Excellence in everything we do',
+];
+
+const acmPoints = [
+	{
+		icon: BookOpen,
+		title: 'Educational excellence',
+		body: 'Promoting the highest standards in computing education and research worldwide.',
+	},
+	{
+		icon: Lightbulb,
+		title: 'Innovation hub',
+		body: 'Fostering innovation and breakthrough discoveries in computing technologies.',
+	},
+	{
+		icon: Handshake,
+		title: 'Global network',
+		body: 'Connecting computing professionals and students across the globe.',
+	},
+];
 
 export default function AboutPage() {
-	const base_url = '/webp';
 	return (
 		<>
-			<Navigation />
-			<AnimatedBackground />
+			<PageHeader
+				path="about"
+				index="02"
+				title="About the Heritage Institute of Technology ACM Student Chapter."
+				highlight={['ACM']}
+				description="Empowering the next generation of computing professionals through innovation, collaboration and continuous learning, since 2011."
+			/>
 
-			<main className="min-h-screen pt-24">
-				{/* Hero Section */}
-				<section className="py-20 px-4 sm:px-6 lg:px-8">
-					<div className="absolute inset-x-0 top-0 h-96 bg-gradient-to-br from-blue-500/20 via-teal-500/20 to-transparent blur-3xl" />
-					<div className="max-w-4xl mx-auto text-center">
-						<h1 className="text-4xl lg:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
-							About ACM HITK
-						</h1>
-						<p className="text-xl text-muted-foreground leading-relaxed">
-							Empowering the next generation of computing professionals through
-							innovation, collaboration, and continuous learning.
+			{/* Mission & Vision */}
+			<section className="container-page py-24 md:py-28">
+				<div className="grid gap-px overflow-hidden rounded-3xl border border-border bg-border lg:grid-cols-2">
+					{[
+						{
+							icon: Target,
+							label: 'Mission',
+							title: 'Bridge the classroom and the real world.',
+							body: 'To create an inclusive and dynamic environment where students can explore cutting-edge technologies, develop professional skills, engage in meaningful research, and build lasting connections within the global computing community. We strive to bridge the gap between academic learning and industry requirements.',
+						},
+						{
+							icon: Eye,
+							label: 'Vision',
+							title: 'Grow the leaders computing needs next.',
+							body: 'To be the leading student organization that nurtures innovative thinking, promotes excellence in computing education, and produces future leaders who will drive technological advancement and positive change in society. We envision a community where every member thrives and contributes meaningfully.',
+						},
+					].map((b, i) => (
+						<Reveal
+							key={b.label}
+							delay={i * 0.1}
+							className="group bg-background p-8 transition-colors duration-500 hover:bg-foreground hover:text-background md:p-12"
+						>
+							<div className="flex items-center justify-between">
+								<span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-primary-foreground transition-transform duration-500 group-hover:rotate-12">
+									<b.icon className="h-5 w-5" />
+								</span>
+								<span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground group-hover:text-background/60">
+									Our {b.label}
+								</span>
+							</div>
+							<h2 className="mt-10 font-display text-3xl font-semibold leading-tight tracking-tight md:text-4xl">
+								{b.title}
+							</h2>
+							<p className="mt-5 leading-relaxed text-muted-foreground group-hover:text-background/70">
+								{b.body}
+							</p>
+						</Reveal>
+					))}
+				</div>
+			</section>
+
+			{/* What is ACM */}
+			<section className="relative overflow-hidden bg-ink text-ink-foreground">
+				<DotField tone="light" />
+				<div className="container-page relative py-24 md:py-32">
+					<div className="grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:items-end">
+						<Reveal>
+							<p className="eyebrow text-ink-foreground/50">
+								<span className="text-primary">01</span> / The parent body
+							</p>
+							<h2 className="mt-4 font-display text-5xl font-semibold leading-[1] tracking-tight md:text-7xl">
+								What is <span className="text-primary">ACM</span>?
+							</h2>
+						</Reveal>
+						<Reveal delay={0.1}>
+							<p className="text-lg leading-relaxed text-ink-foreground/70 md:text-xl">
+								The Association for Computing Machinery is the world&apos;s largest
+								educational and scientific computing society, advancing computing as
+								a science and a profession. ACM student chapters bring that network
+								to campus, for mentoring, learning and bonding over shared
+								interests.
+							</p>
+						</Reveal>
+					</div>
+					<Stagger className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-ink-foreground/10 bg-ink-foreground/10 md:grid-cols-3">
+						{acmPoints.map((p, i) => (
+							<StaggerItem key={p.title} className="bg-ink p-8">
+								<div className="flex items-center justify-between">
+									<p.icon className="h-6 w-6 text-primary" />
+									<span className="font-mono text-xs text-ink-foreground/40">
+										0{i + 1}
+									</span>
+								</div>
+								<h3 className="mt-10 font-display text-xl font-semibold">
+									{p.title}
+								</h3>
+								<p className="mt-2 text-ink-foreground/60">{p.body}</p>
+							</StaggerItem>
+						))}
+					</Stagger>
+				</div>
+			</section>
+
+			{/* Origin story */}
+			<section className="container-page py-24 md:py-32">
+				<SectionHeading
+					index="02"
+					eyebrow="Origin"
+					title="How it all started."
+					highlight={['started']}
+					description="The beginning of a long-running journey in technology and community building."
+				/>
+				<div className="grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+					<Reveal className="space-y-6 text-lg leading-relaxed text-muted-foreground">
+						<p>
+							ACM Student Chapters provide unique opportunities for networking,
+							mentoring and bonding over common interests, supporting both the student
+							community and the wider community outside the institution.
 						</p>
-					</div>
-				</section>
-
-				{/* Mission & Vision */}
-				<section className="py-16 px-4 sm:px-6 lg:px-8">
-					<div className="max-w-7xl mx-auto">
-						<div className="grid lg:grid-cols-2 gap-8">
-							<GlassCard className="p-8">
-								<div className="flex items-center mb-6">
-									<div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-teal-500 rounded-lg flex items-center justify-center mr-4">
-										<Target className="h-6 w-6 text-white" />
-									</div>
-									<h2 className="text-2xl font-bold">Our Mission</h2>
-								</div>
-								<p className="text-muted-foreground leading-relaxed">
-									To create an inclusive and dynamic environment where students
-									can explore cutting-edge technologies, develop professional
-									skills, engage in meaningful research, and build lasting
-									connections within the global computing community. We strive to
-									bridge the gap between academic learning and industry
-									requirements.
+						<p>
+							The Heritage Institute of Technology ACM Student Chapter was founded by{' '}
+							<span className="font-medium text-foreground">
+								Prof. (Dr.) Subhashis Majumder
+							</span>
+							, HOD CSE &amp; Dean UG Affairs at HITK, and{' '}
+							<span className="font-medium text-foreground">
+								Prof. (Dr.) Partha Basuchowdhuri
+							</span>
+							, former Associate Professor, CSE at HITK, on{' '}
+							<span className="font-medium text-foreground">18 December 2011</span>.
+						</p>
+						<div className="flex items-center gap-6 border-t border-border pt-6">
+							<div>
+								<p className="font-display text-5xl font-semibold tracking-tight text-foreground">
+									2011
 								</p>
-							</GlassCard>
-
-							<GlassCard className="p-8">
-								<div className="flex items-center mb-6">
-									<div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-teal-500 rounded-lg flex items-center justify-center mr-4">
-										<Eye className="h-6 w-6 text-white" />
-									</div>
-									<h2 className="text-2xl font-bold">Our Vision</h2>
-								</div>
-								<p className="text-muted-foreground leading-relaxed">
-									To be the leading student organization that nurtures innovative
-									thinking, promotes excellence in computing education, and
-									produces future leaders who will drive technological advancement
-									and positive change in society. We envision a community where
-									every member thrives and contributes meaningfully.
-								</p>
-							</GlassCard>
-						</div>
-					</div>
-				</section>
-
-				{/* What is ACM */}
-				<section className="py-16 px-4 sm:px-6 lg:px-8">
-					<div className="max-w-7xl mx-auto">
-						<GlassCard className="p-8 lg:p-12">
-							<div className="text-center mb-12">
-								<h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
-									What is ACM?
-								</h2>
-								<p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-									The Association for Computing Machinery (ACM) is the world's
-									largest educational and scientific computing society, advancing
-									computing as a science and profession.
+								<p className="font-mono text-[11px] uppercase tracking-[0.15em]">
+									Founded
 								</p>
 							</div>
-
-							<div className="grid md:grid-cols-3 gap-8">
-								<div className="text-center">
-									<div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-teal-500 rounded-full flex items-center justify-center mx-auto mb-4">
-										<BookOpen className="h-8 w-8 text-white" />
-									</div>
-									<h3 className="text-xl font-semibold mb-2">
-										Educational Excellence
-									</h3>
-									<p className="text-muted-foreground">
-										Promoting the highest standards in computing education and
-										research worldwide.
-									</p>
-								</div>
-
-								<div className="text-center">
-									<div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-teal-500 rounded-full flex items-center justify-center mx-auto mb-4">
-										<Lightbulb className="h-8 w-8 text-white" />
-									</div>
-									<h3 className="text-xl font-semibold mb-2">Innovation Hub</h3>
-									<p className="text-muted-foreground">
-										Fostering innovation and breakthrough discoveries in
-										computing technologies.
-									</p>
-								</div>
-
-								<div className="text-center">
-									<div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-teal-500 rounded-full flex items-center justify-center mx-auto mb-4">
-										<Handshake className="h-8 w-8 text-white" />
-									</div>
-									<h3 className="text-xl font-semibold mb-2">Global Network</h3>
-									<p className="text-muted-foreground">
-										Connecting computing professionals and students across the
-										globe.
-									</p>
-								</div>
-							</div>
-						</GlassCard>
-					</div>
-				</section>
-
-				{/* How It All Started */}
-				<section className="py-16 px-4 sm:px-6 lg:px-8">
-					<div className="max-w-7xl mx-auto">
-						<div className="text-center mb-12">
-							<h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
-								How It All Started
-							</h2>
-							<p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-								The beginning of an extraordinary journey in technology and
-								community building
-							</p>
-						</div>
-
-						<div className="grid md:grid-cols-3 gap-8 items-center">
-							<div className="md:col-span-2">
-								<div className="bg-gradient-to-br from-blue-500/10 to-teal-500/10 p-8 rounded-2xl backdrop-blur-sm">
-									<p className="text-lg leading-relaxed text-muted-foreground mb-6">
-										ACM is the world's largest educational & scientific
-										computing society. ACM Student Chapters provide unique
-										opportunities for networking, mentoring, and bonding over
-										common interests. They provide support both within the
-										student community and to local communities outside the
-										institution.
-									</p>
-									<p className="text-lg leading-relaxed text-muted-foreground">
-										ACM Student Chapter at HITK was founded by{' '}
-										<span className="font-medium text-foreground">
-											Prof. (Dr.) Subhashis Majumdar
-										</span>
-										, HOD CSE & Dean UG Affairs at HITK and{' '}
-										<span className="font-medium text-foreground">
-											Prof. (Dr.) Partha Basuchowdhuri
-										</span>
-										, Former Associate Professor, CSE at HITK on{' '}
-										<span className="font-medium text-foreground">
-											18th December 2011
-										</span>
-										.
-									</p>
-								</div>
-							</div>
-							<div className="w-full h-full flex items-center">
-								<div className="relative w-full h-64 md:h-full overflow-hidden rounded-xl shadow-lg">
-									<SmartImage
-										src={`${base_url}/about-us-img0.webp`}
-										alt="ACM HITK Founding Members"
-										className="object-cover"
-										priority
-									/>
-								</div>
+							<div className="h-12 w-px bg-border" />
+							<div>
+								<p className="font-display text-5xl font-semibold tracking-tight text-foreground">
+									CSE
+								</p>
+								<p className="font-mono text-[11px] uppercase tracking-[0.15em]">
+									Home department
+								</p>
 							</div>
 						</div>
-
-						<div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-							{goals.map((item, index) => (
-								<div
-									key={index}
-									className="bg-gradient-to-br from-blue-500/5 to-teal-500/5 p-6 rounded-xl hover:shadow-lg transition-shadow duration-300"
-								>
-									<div className="w-12 h-12 bg-gradient-to-br from-blue-500/10 to-teal-500/10 rounded-xl flex items-center justify-center mb-4">
-										{item.icon}
-									</div>
-									<h3 className="text-xl font-semibold mb-2">{item.title}</h3>
-									<p className="text-muted-foreground">{item.description}</p>
-								</div>
-							))}
+					</Reveal>
+					<Reveal delay={0.1} className="relative">
+						<div
+							aria-hidden
+							className="absolute -left-4 -top-4 h-full w-full rounded-3xl border-2 border-primary"
+						/>
+						<div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-border bg-muted">
+							{/* eslint-disable-next-line @next/next/no-img-element */}
+							<img
+								src={`${base}/about-us-img0.webp`}
+								alt="Founding members of the chapter"
+								className="h-full w-full object-cover"
+							/>
 						</div>
-					</div>
-				</section>
+					</Reveal>
+				</div>
 
-				{/* Gratitude Section */}
-				<section className="py-16 px-4 sm:px-6 lg:px-8">
-					<div className="max-w-7xl mx-auto">
-						<div className="text-center mb-12">
-							<h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
-								Our Gratitude
-							</h2>
-							<p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-								We are deeply grateful to the visionary leaders and institutions
-								whose unwavering support and guidance have been instrumental in
-								shaping ACM HITK's journey. Their belief in our mission to foster
-								computing excellence continues to inspire us.
-							</p>
-						</div>
-
-						<div className="bg-gradient-to-br from-blue-500/5 to-teal-500/10 p-8 rounded-2xl backdrop-blur-sm mb-12">
-							<p className="text-lg leading-relaxed text-muted-foreground mb-6">
-								Our heartfelt thanks to our founders,{' '}
-								<span className="font-medium text-foreground">
-									Prof. (Dr.) Subhashis Majumdar
-								</span>{' '}
-								and{' '}
-								<span className="font-medium text-foreground">
-									Prof. (Dr.) Partha Basuchowdhuri
+				<Stagger className="mt-20 grid gap-6 md:grid-cols-3">
+					{goals.map((g, i) => (
+						<StaggerItem
+							key={g.title}
+							className="group rounded-3xl border border-border bg-card p-8 transition-all duration-500 hover:-translate-y-1 hover:border-primary"
+						>
+							<div className="flex items-start justify-between">
+								<span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent [&_svg]:h-7 [&_svg]:w-7 [&_svg]:text-primary">
+									{g.icon}
 								</span>
-								, for their vision and dedication in establishing the ACM Student
-								Chapter at HITK on{' '}
-								<span className="font-medium text-foreground">
-									18th December 2011
+								<span className="font-mono text-xs text-muted-foreground">
+									0{i + 1}
 								</span>
-								. Their leadership laid the foundation for our vibrant computing
-								community.
-							</p>
-							<p className="text-lg leading-relaxed text-muted-foreground">
-								We are equally grateful to the leadership of{' '}
-								<Link
+							</div>
+							<h3 className="mt-8 font-display text-2xl font-semibold tracking-tight">
+								{g.title}
+							</h3>
+							<p className="mt-2 text-muted-foreground">{g.description}</p>
+						</StaggerItem>
+					))}
+				</Stagger>
+			</section>
+
+			{/* Gratitude */}
+			<section className="border-y border-border bg-secondary/50">
+				<div className="container-page py-24 md:py-32">
+					<SectionHeading
+						index="03"
+						eyebrow="Gratitude"
+						title="With thanks to those who made it possible."
+						highlight={['thanks']}
+						description={
+							<>
+								Our heartfelt thanks to our founders for establishing the chapter on
+								18 December 2011, and to the leadership of{' '}
+								<a
 									href="https://heritageit.edu/"
-									className="font-medium text-foreground"
+									target="_blank"
+									rel="noopener noreferrer"
+									className="font-medium text-foreground underline underline-offset-4"
 								>
 									Heritage Institute of Technology
-								</Link>{' '}
-								and{' '}
-								<span className="font-medium text-foreground">
-									Kalyan Bharti Trust
-								</span>{' '}
-								for their continuous support and for providing an environment that
-								encourages technological innovation and academic excellence.
-							</p>
-						</div>
-
-						<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-							<div className="text-center">
-								<div className="relative w-40 h-40 mx-auto mb-4 overflow-hidden rounded-full border-4 border-white shadow-lg">
-									<SmartImage
-										src={`${base_url}/PKAgarwal-CEO-KBT.webp`}
-										alt="Shri P. K. Agarwal"
-										className="object-cover"
+								</a>{' '}
+								and Kalyan Bharti Trust for continuous support and an environment
+								that encourages innovation and academic excellence.
+							</>
+						}
+					/>
+					<Stagger className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4" gap={0.1}>
+						{patrons.map((p) => (
+							<StaggerItem key={p.name} className="group">
+								<div className="relative aspect-square overflow-hidden rounded-2xl border border-border bg-muted">
+									{/* eslint-disable-next-line @next/next/no-img-element */}
+									<img
+										src={`${base}/${p.img}`}
+										alt={p.name}
+										loading="lazy"
+										className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
 									/>
+									{p.note && (
+										<span className="absolute bottom-3 left-3 rounded-full bg-primary px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-primary-foreground">
+											Co-founder
+										</span>
+									)}
 								</div>
-								<h3 className="text-lg font-semibold">Shri P. K. Agarwal</h3>
-								<p className="text-sm text-muted-foreground">CEO</p>
-								<p className="text-sm text-muted-foreground">Kalyan Bharti Trust</p>
-							</div>
-
-							<div className="text-center">
-								<div className="relative w-40 h-40 mx-auto mb-4 overflow-hidden rounded-full border-4 border-white shadow-lg">
-									<SmartImage
-										src={`${base_url}/Mr-BasabChaudhuri4-Principal.webp`}
-										alt="Prof. (Dr.) Basab Chaudhuri"
-										className="object-cover"
-									/>
-								</div>
-								<h3 className="text-lg font-semibold">
-									Prof. (Dr.) Basab Chaudhuri
+								<h3 className="mt-4 font-display text-lg font-semibold tracking-tight">
+									{p.name}
 								</h3>
-								<p className="text-sm text-muted-foreground">Principal</p>
-								<p className="text-sm text-muted-foreground">
-									Heritage Group of Institutions
-								</p>
-							</div>
-
-							<div className="text-center">
-								<div className="relative w-40 h-40 mx-auto mb-4 overflow-hidden rounded-full border-4 border-white shadow-lg">
-									<SmartImage
-										src={`${base_url}/Dr-Subhashis-Majumder.webp`}
-										alt="Prof. (Dr.) Subhashis Majumder"
-										className="object-cover"
-									/>
-								</div>
-								<h3 className="text-lg font-semibold">
-									Prof. (Dr.) Subhashis Majumder
-								</h3>
-								<p className="text-sm text-muted-foreground">HOD, CSE Department</p>
-								<p className="text-sm text-muted-foreground">
-									Dean UG Affairs, HITK
-								</p>
-								<p className="text-xs text-muted-foreground mt-1">
-									Co-founder, ACM HITK
-								</p>
-							</div>
-
-							<div className="text-center">
-								<div className="relative w-40 h-40 mx-auto mb-4 overflow-hidden rounded-full border-4 border-white shadow-lg">
-									<SmartImage
-										src={`${base_url}/Dr-Partha-Basuchowdhuri.webp`}
-										alt="Prof. (Dr.) Partha Basuchowdhuri"
-										className="object-cover"
-									/>
-								</div>
-								<h3 className="text-lg font-semibold">
-									Prof. (Dr.) Partha Basuchowdhuri
-								</h3>
-								<p className="text-sm text-muted-foreground">
-									Former Associate Professor, CSE
-								</p>
-								<p className="text-sm text-muted-foreground">
-									Heritage Institute of Technology
-								</p>
-								<p className="text-xs text-muted-foreground mt-1">
-									Co-founder, ACM HITK
-								</p>
-							</div>
-						</div>
-					</div>
-				</section>
-
-				{/* Values & Culture */}
-				<section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-transparent to-muted/20">
-					<div className="max-w-7xl mx-auto">
-						<GlassCard className="p-8 lg:p-12">
-							<div className="text-center mb-12">
-								<h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
-									Our Values & Culture
-								</h2>
-								<p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-									The principles that guide us and the culture that defines our
-									community.
-								</p>
-							</div>
-
-							<div className="grid md:grid-cols-2 gap-8">
-								<div>
-									<h3 className="text-xl font-semibold mb-4">Core Values</h3>
-									<ul className="space-y-3">
-										{[
-											'Innovation and creativity in problem-solving',
-											'Inclusivity and diversity in all our activities',
-											'Continuous learning and professional growth',
-											'Collaboration and teamwork',
-											'Ethical practices and social responsibility',
-											'Excellence in everything we do',
-										].map((value, index) => (
-											<li
-												key={index}
-												className="flex items-center text-muted-foreground"
-											>
-												<div className="w-2 h-2 bg-gradient-to-r from-blue-500 to-teal-500 rounded-full mr-3" />
-												{value}
-											</li>
-										))}
-									</ul>
-								</div>
-
-								<div>
-									<h3 className="text-xl font-semibold mb-4">Our Culture</h3>
-									<p className="text-muted-foreground mb-4">
-										At ACM HITK, we foster a culture of openness, curiosity, and
-										mutual support. We believe that the best innovations come
-										from diverse perspectives and collaborative efforts.
+								{p.lines.map((l) => (
+									<p key={l} className="text-sm text-muted-foreground">
+										{l}
 									</p>
-									<p className="text-muted-foreground">
-										Our members are encouraged to take initiative, experiment
-										with new ideas, and learn from both successes and failures.
-										We celebrate achievements together and support each other
-										through challenges, creating lasting bonds that extend
-										beyond college.
-									</p>
-								</div>
-							</div>
-						</GlassCard>
-					</div>
-				</section>
+								))}
+							</StaggerItem>
+						))}
+					</Stagger>
+				</div>
+			</section>
 
-				{/* CTA Section */}
-				<section className="py-20 px-4 sm:px-6 lg:px-8">
-					<div className="max-w-4xl mx-auto text-center">
-						<h2 className="text-3xl font-bold mb-6">Ready to Join Our Community?</h2>
-						<p className="text-lg text-muted-foreground mb-8">
-							Take the first step towards an exciting journey of learning, growth, and
-							innovation.
-						</p>
-						<div className="flex flex-col sm:flex-row gap-4 justify-center">
-							<Button
-								asChild
-								size="lg"
-								className="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700"
+			{/* Values & Culture */}
+			<section className="container-page py-24 md:py-32">
+				<SectionHeading
+					index="04"
+					eyebrow="Values & culture"
+					title="What we stand for."
+					highlight={['stand']}
+				/>
+				<div className="grid gap-14 lg:grid-cols-2">
+					<Stagger className="border-t border-border" gap={0.06}>
+						{values.map((v, i) => (
+							<StaggerItem
+								key={v}
+								className="group flex items-center gap-6 border-b border-border py-5"
 							>
-								<Link href="/join">Join ACM HITK</Link>
-							</Button>
-							<Button asChild variant="outline" size="lg">
-								<Link href="/contact">Contact Us</Link>
-							</Button>
-						</div>
-					</div>
-				</section>
-			</main>
+								<span className="font-mono text-xs text-muted-foreground">
+									0{i + 1}
+								</span>
+								<span className="font-display text-xl font-medium tracking-tight transition-transform duration-300 group-hover:translate-x-2 md:text-2xl">
+									{v}
+								</span>
+								<span className="ml-auto h-2.5 w-2.5 rotate-45 bg-border transition-colors duration-300 group-hover:bg-primary" />
+							</StaggerItem>
+						))}
+					</Stagger>
+					<Reveal
+						delay={0.1}
+						className="space-y-5 text-lg leading-relaxed text-muted-foreground"
+					>
+						<p className="font-display text-2xl font-medium leading-snug tracking-tight text-foreground md:text-3xl">
+							We foster a culture of openness, curiosity and mutual support.
+						</p>
+						<p>
+							We believe the best innovations come from diverse perspectives and
+							collaborative effort. Members are encouraged to take initiative,
+							experiment with new ideas, and learn from both successes and failures.
+						</p>
+						<p>
+							We celebrate achievements together and support each other through
+							challenges, creating bonds that extend well beyond college.
+						</p>
+					</Reveal>
+				</div>
+			</section>
+
+			<CtaBand
+				title="Ready to join our community?"
+				description="Take the first step towards a journey of learning, growth and innovation."
+				primary={{ label: 'Join the chapter', href: '/join' }}
+				secondary={{ label: 'Contact us', href: '/contact' }}
+			/>
 		</>
 	);
 }

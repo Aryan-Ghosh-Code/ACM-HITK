@@ -2,74 +2,70 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-	--foreground-rgb: 0, 0, 0;
-	--background-start-rgb: 214, 219, 220;
-	--background-end-rgb: 255, 255, 255;
-}
-
-@media (prefers-color-scheme: dark) {
-	:root {
-		--foreground-rgb: 255, 255, 255;
-		--background-start-rgb: 0, 0, 0;
-		--background-end-rgb: 0, 0, 0;
-	}
-}
-
+/*
+ * Design tokens.
+ * Palette: ACM blue as the brand colour, a warm amber used sparingly as a
+ * signal/highlight, and neutral "ink" tones. Flat colours only, no gradients.
+ */
 @layer base {
 	:root {
-		--background: 0 0% 100%;
-		--foreground: 0 0% 3.9%;
+		--background: 210 25% 98%;
+		--foreground: 222 47% 9%;
 		--card: 0 0% 100%;
-		--card-foreground: 0 0% 3.9%;
+		--card-foreground: 222 47% 9%;
 		--popover: 0 0% 100%;
-		--popover-foreground: 0 0% 3.9%;
-		--primary: 0 0% 9%;
-		--primary-foreground: 0 0% 98%;
-		--secondary: 0 0% 96.1%;
-		--secondary-foreground: 0 0% 9%;
-		--muted: 0 0% 96.1%;
-		--muted-foreground: 0 0% 45.1%;
-		--accent: 0 0% 96.1%;
-		--accent-foreground: 0 0% 9%;
-		--destructive: 0 84.2% 60.2%;
+		--popover-foreground: 222 47% 9%;
+		--primary: 201 100% 38%;
+		--primary-foreground: 0 0% 100%;
+		--secondary: 210 22% 94%;
+		--secondary-foreground: 222 47% 11%;
+		--muted: 210 22% 94%;
+		--muted-foreground: 215 16% 40%;
+		--accent: 201 90% 94%;
+		--accent-foreground: 201 100% 25%;
+		--highlight: 36 96% 52%;
+		--highlight-foreground: 222 47% 9%;
+		--ink: 222 40% 9%;
+		--ink-foreground: 210 25% 96%;
+		--destructive: 0 72% 51%;
 		--destructive-foreground: 0 0% 98%;
-		--border: 0 0% 89.8%;
-		--input: 0 0% 89.8%;
-		--ring: 0 0% 3.9%;
-		--chart-1: 12 76% 61%;
-		--chart-2: 173 58% 39%;
-		--chart-3: 197 37% 24%;
-		--chart-4: 43 74% 66%;
-		--chart-5: 27 87% 67%;
-		--radius: 0.5rem;
+		--border: 214 22% 87%;
+		--input: 214 22% 85%;
+		--ring: 201 100% 38%;
+		--chart-1: 201 100% 38%;
+		--chart-2: 36 96% 52%;
+		--chart-3: 160 60% 40%;
+		--chart-4: 280 55% 55%;
+		--chart-5: 340 70% 55%;
+		--radius: 0.75rem;
+		--grid-line: 214 22% 90%;
 	}
 
 	.dark {
-		--background: 0 0% 3.9%;
-		--foreground: 0 0% 98%;
-		--card: 0 0% 3.9%;
-		--card-foreground: 0 0% 98%;
-		--popover: 0 0% 3.9%;
-		--popover-foreground: 0 0% 98%;
-		--primary: 0 0% 98%;
-		--primary-foreground: 0 0% 9%;
-		--secondary: 0 0% 14.9%;
-		--secondary-foreground: 0 0% 98%;
-		--muted: 0 0% 14.9%;
-		--muted-foreground: 0 0% 63.9%;
-		--accent: 0 0% 14.9%;
-		--accent-foreground: 0 0% 98%;
-		--destructive: 0 62.8% 30.6%;
+		--background: 240 6% 4%;
+		--foreground: 0 0% 96%;
+		--card: 240 5% 7%;
+		--card-foreground: 0 0% 96%;
+		--popover: 240 5% 7%;
+		--popover-foreground: 210 25% 96%;
+		--primary: 202 88% 56%;
+		--primary-foreground: 240 6% 4%;
+		--secondary: 240 4% 11%;
+		--secondary-foreground: 0 0% 96%;
+		--muted: 240 4% 11%;
+		--muted-foreground: 240 5% 64%;
+		--accent: 202 50% 14%;
+		--accent-foreground: 199 92% 70%;
+		--highlight: 40 96% 60%;
+		--highlight-foreground: 222 47% 7%;
+		--ink: 240 6% 3%;
+		--ink-foreground: 0 0% 96%;
+		--destructive: 0 62% 45%;
 		--destructive-foreground: 0 0% 98%;
-		--border: 0 0% 14.9%;
-		--input: 0 0% 14.9%;
-		--ring: 0 0% 83.1%;
-		--chart-1: 220 70% 50%;
-		--chart-2: 160 60% 45%;
-		--chart-3: 30 80% 55%;
-		--chart-4: 280 65% 60%;
-		--chart-5: 340 75% 55%;
+		--border: 240 4% 16%;
+		--input: 240 4% 20%;
+		--ring: 202 88% 56%;
+		--grid-line: 240 4% 12%;
 	}
 }
 
@@ -78,7 +74,162 @@
 		@apply border-border;
 	}
 
+	html {
+		scroll-behavior: smooth;
+		-webkit-tap-highlight-color: transparent;
+	}
+
 	body {
 		@apply bg-background text-foreground;
+		font-feature-settings:
+			'ss01' on,
+			'cv11' on;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		@apply font-display tracking-tight;
+	}
+
+	::selection {
+		background: hsl(var(--primary));
+		color: hsl(var(--primary-foreground));
+	}
+
+	:focus-visible {
+		outline: 2px solid hsl(var(--ring));
+		outline-offset: 3px;
+	}
+
+	/* Slim, flat scrollbar */
+	::-webkit-scrollbar {
+		width: 10px;
+		height: 10px;
+	}
+	::-webkit-scrollbar-track {
+		background: hsl(var(--background));
+	}
+	::-webkit-scrollbar-thumb {
+		background: hsl(var(--border));
+		border-radius: 999px;
+		border: 2px solid hsl(var(--background));
+	}
+	::-webkit-scrollbar-thumb:hover {
+		background: hsl(var(--muted-foreground));
+	}
+}
+
+@layer components {
+	/* Navbar backdrop that fades out instead of ending in a hard strip */
+	.nav-fade {
+		background: hsl(var(--background));
+		mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+		-webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+	}
+
+	/* Hairline engineering grid. Hard-stop lines, not a visual gradient. */
+	.bg-grid {
+		background-image:
+			linear-gradient(to right, hsl(var(--grid-line)) 1px, transparent 1px),
+			linear-gradient(to bottom, hsl(var(--grid-line)) 1px, transparent 1px);
+		background-size: 56px 56px;
+	}
+
+	.bg-dots {
+		background-image: radial-gradient(hsl(var(--border)) 1.2px, transparent 1.2px);
+		background-size: 22px 22px;
+	}
+
+	.container-page {
+		@apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+	}
+
+	.eyebrow {
+		@apply font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground;
+	}
+
+	.text-outline {
+		color: transparent;
+		-webkit-text-stroke: 1px hsl(var(--foreground) / 0.35);
+	}
+
+	/* Underline that draws in on hover */
+	.link-underline {
+		background-image: linear-gradient(currentColor, currentColor);
+		background-size: 0% 1px;
+		background-position: 0 100%;
+		background-repeat: no-repeat;
+		transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	.link-underline:hover {
+		background-size: 100% 1px;
+	}
+}
+
+/* ─── Loader ─────────────────────────────────────────────────────────── */
+.site-loader {
+	/* Fail-safe: if JS never runs, the loader still gets out of the way. */
+	animation: loader-failsafe 0s linear 6s forwards;
+}
+@keyframes loader-failsafe {
+	to {
+		visibility: hidden;
+		opacity: 0;
+		pointer-events: none;
+	}
+}
+.loader-draw {
+	stroke-dasharray: 1;
+	stroke-dashoffset: 1;
+	animation: loader-draw 1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@keyframes loader-draw {
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+.loader-pop {
+	opacity: 0;
+	transform: scale(0.6);
+	animation: loader-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes loader-pop {
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+.loader-orbit {
+	animation: loader-orbit 2.4s linear infinite;
+	transform-origin: 50% 50%;
+}
+@keyframes loader-orbit {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Custom cursor ring only on precise pointers */
+@media (hover: none), (pointer: coarse) {
+	.cursor-ring {
+		display: none !important;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+	.site-loader {
+		display: none;
 	}
 }

@@ -1,174 +1,258 @@
 'use client';
-import SmartImage from './SmartImage';
-import { Button } from './ui/button';
-import { Card } from './ui/card';
-import { Dialog, DialogContent, DialogTrigger, DialogTitle } from './ui/dialog';
+
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from './ui/dialog';
 import { cn } from '@/lib/utils';
-import { TeamMember, SocialLink } from '@/types';
-import { Mail, Github, Linkedin, Globe, ArrowRight } from 'lucide-react';
-import Link from 'next/link';
-import { ReactNode } from 'react';
+import { TeamMember } from '@/types';
+import { DialogClose } from '@radix-ui/react-dialog';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, X } from 'lucide-react';
+import { useState } from 'react';
 
-export function TeamMemberCard({ member }: { member: TeamMember }) {
-	const { name, roleAtACMHITK, roleAtHITK, currentRole, image, bio, achievements, socials } =
-		member;
+export function Socials({ member, className }: { member: TeamMember; className?: string }) {
+	return (
+		<div className={cn('flex gap-1', className)}>
+			{member.socials.map((s) => (
+				<a
+					key={s.url}
+					href={s.url}
+					target="_blank"
+					rel="noopener noreferrer"
+					title={s.name}
+					aria-label={`${member.name} on ${s.name}`}
+					onClick={(e) => e.stopPropagation()}
+					className="inline-flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground hover:text-background [&_svg]:h-4 [&_svg]:w-4"
+				>
+					{s.icon}
+				</a>
+			))}
+		</div>
+	);
+}
 
+/** Wraps any trigger element; clicking it opens the member's profile card. */
+export function MemberDialog({
+	member,
+	children,
+}: {
+	member: TeamMember;
+	children: React.ReactNode;
+}) {
 	return (
 		<Dialog>
-			<div className="group relative overflow-hidden transition-all duration-500 hover:shadow-xl hover:shadow-blue-500/10 dark:shadow-blue-500/5">
-				<Card className="p-6 h-full group relative overflow-hidden transition-all duration-500 hover:shadow-xl hover:shadow-blue-500/10 dark:shadow-blue-500/5 border border-border/50 hover:border-blue-500/50">
-					{/* Gradient Overlay */}
-					<div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-teal-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-					{/* Glow Effect */}
-					<div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-transparent rounded-xl opacity-0 group-hover:opacity-100 -z-10 blur-xl transition-opacity duration-500" />
-
-					<div className="relative z-10 flex flex-col items-center h-full">
-						{/* Avatar with Hover Effect */}
-						<div className="relative mb-7 group-hover:scale-105 transition-transform duration-500">
-							<div className="absolute inset-0 bg-gradient-to-br from-blue-500 to-teal-500 rounded-full blur-md opacity-0 group-hover:opacity-70 transition-opacity duration-500" />
-							<div className="relative w-48 h-48 rounded-full overflow-hidden border-2 border-white/20 shadow-lg group-hover:border-blue-500/30 transition-all duration-500">
-								<SmartImage
-									src={image}
-									alt={name}
-									className="object-cover"
-									sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-								/>
-							</div>
-						</div>
-
-						{/* Member Info */}
-						<div className="text-center flex-1 flex flex-col w-full">
-							<h3 className="text-xl font-bold bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
-								{name}
-							</h3>
-							<p className="text-primary font-medium mb-2">{roleAtACMHITK}</p>
-							{roleAtHITK && member.type === 'student' && (
-								<p className="text-sm text-muted-foreground mb-4">{roleAtHITK}</p>
-							)}
-							{currentRole &&
-								(member.type === 'alumni_faculty' ||
-									member.type === 'alumni_student') && (
-									<p className="text-sm text-muted-foreground mb-4">
-										{currentRole}
-									</p>
-								)}
-
-							{/* Social Links */}
-							<div className="mt-auto pt-4 w-full">
-								<div className="flex items-center justify-between w-full">
-									{/* Social Icons */}
-									<div className="flex items-center gap-2">
-										{socials.map((social, index) => {
-											return (
-												<Link
-													key={index}
-													href={social.url}
-													target="_blank"
-													rel="noopener noreferrer"
-													className="text-muted-foreground hover:text-foreground transition-colors p-1.5 rounded-full hover:bg-muted"
-													title={social.name}
-													onClick={(e) => e.stopPropagation()}
-												>
-													{social.icon}
-												</Link>
-											);
-										})}
-									</div>
-
-									{/* View More Button */}
-									<DialogTrigger asChild>
-										<Button
-											variant="outline"
-											size="sm"
-											className="text-sm h-8 px-3 rounded-full bg-background/50 hover:bg-background/80 backdrop-blur-sm border-border/50 hover:border-blue-500/50 transition-all group/button"
-										>
-											View More
-											<ArrowRight className="ml-1 h-3 w-3 opacity-70 group-hover/button:translate-x-0.5 transition-transform" />
-										</Button>
-									</DialogTrigger>
-								</div>
-							</div>
-						</div>
-					</div>
-				</Card>
-			</div>
-
-			<DialogContent className="max-h-[90vh] w-[95vw] max-w-4xl p-0 overflow-hidden border-0 bg-transparent">
-				<div className="relative bg-card/80 backdrop-blur-lg rounded-xl overflow-hidden border border-border/50 shadow-2xl">
-					<div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-teal-500/5 to-transparent" />
-
-					<div className="relative z-10 flex flex-col md:flex-row h-[80vh]">
-						{/* Image Section */}
-						<div className="relative md:w-1/3 bg-gray-100 dark:bg-gray-800 flex flex-col items-center justify-center p-8 space-y-8">
-							<div className="relative w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden border-4 border-white/20 shadow-2xl group-hover:border-blue-500/30 transition-all duration-500">
-								<SmartImage
-									src={image}
-									alt={name}
-									className="object-cover"
-									sizes="(max-width: 768px) 100vw, 33vw"
-									priority
-								/>
-							</div>
-
-							{/* Social Links */}
-							<div className="flex justify-center gap-4">
-								{socials.map((social, index) => (
-									<Link
-										key={index}
-										href={social.url}
-										target="_blank"
-										rel="noopener noreferrer"
-										className={cn(
-											'flex items-center justify-center h-10 w-10 rounded-full transition-all',
-											'bg-muted hover:bg-muted/80 text-foreground/90 hover:text-foreground',
-											'border border-border/50 hover:border-blue-500/30 hover:shadow-md'
-										)}
-										aria-label={social.name}
-									>
-										{social.icon}
-									</Link>
-								))}
-							</div>
-						</div>
-
-						{/* Content Section */}
-						<div className="flex-1 overflow-y-auto p-8">
-							<DialogTitle className="sr-only">
-								{name} - {roleAtACMHITK}
-							</DialogTitle>
-
-							<div className="space-y-1 mb-6">
-								<h2 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
-									{name}
-								</h2>
-								<p className="text-primary text-lg font-medium">{roleAtACMHITK}</p>
-								{roleAtHITK && (
-									<p className="text-muted-foreground">{roleAtHITK}</p>
-								)}
-							</div>
-
-							<div className="space-y-6">
-								<div className="space-y-3">
-									<h3 className="text-lg font-semibold text-foreground">About</h3>
-									<p className="text-muted-foreground leading-relaxed">{bio}</p>
-								</div>
-
-								{achievements && (
-									<div className="space-y-3">
-										<h3 className="text-lg font-semibold text-foreground">
-											Achievements/Contributions
-										</h3>
-										<p className="text-muted-foreground leading-relaxed">
-											{achievements}
-										</p>
-									</div>
-								)}
-							</div>
-						</div>
-					</div>
-				</div>
+			<DialogTrigger asChild>{children}</DialogTrigger>
+			<DialogContent
+				hideCloseButton
+				className="max-h-[92vh] w-[94vw] max-w-2xl gap-0 overflow-hidden rounded-3xl border-border p-0 sm:rounded-3xl"
+			>
+				<ProfileCard member={member} />
 			</DialogContent>
 		</Dialog>
+	);
+}
+
+function ProfileCard({ member }: { member: TeamMember }) {
+	const { name, roleAtACMHITK, roleAtHITK, currentRole, image, bio, achievements } = member;
+	const isAlumni = member.type === 'alumni_faculty' || member.type === 'alumni_student';
+	const [tab, setTab] = useState<'about' | 'achievements'>('about');
+	const tabs = [
+		{ id: 'about' as const, label: 'About' },
+		...(achievements ? [{ id: 'achievements' as const, label: 'Achievements' }] : []),
+	];
+
+	return (
+		<div className="max-h-[92vh] overflow-y-auto overscroll-contain">
+			{/* Cover */}
+			<div className="relative h-32 overflow-hidden bg-ink sm:h-40">
+				<div
+					aria-hidden
+					className="absolute inset-0 bg-dots opacity-25 [--border:0_0%_100%]"
+				/>
+				<div
+					aria-hidden
+					className="absolute -right-10 -top-16 h-48 w-48 rotate-45 rounded-[2rem] border-2 border-primary/70"
+				/>
+				<div
+					aria-hidden
+					className="absolute right-36 top-8 h-3 w-3 rounded-full bg-highlight"
+				/>
+				<div
+					aria-hidden
+					className="absolute bottom-6 right-16 h-6 w-6 rotate-45 border-2 border-ink-foreground/30"
+				/>
+				<p className="absolute left-6 right-16 top-5 truncate font-mono text-[10px] uppercase tracking-[0.25em] text-ink-foreground/50 sm:left-8">
+					<span className="hidden sm:inline">Heritage Institute of Technology · </span>ACM
+					Student Chapter
+				</p>
+				<DialogClose
+					className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-ink-foreground/10 text-ink-foreground transition-colors hover:bg-ink-foreground hover:text-ink"
+					aria-label="Close"
+				>
+					<X className="h-4 w-4" />
+				</DialogClose>
+			</div>
+
+			{/* Identity */}
+			<div className="px-6 sm:px-8">
+				<div className="-mt-16 flex flex-col items-start gap-5 sm:-mt-20 sm:flex-row sm:items-end">
+					<div className="relative shrink-0">
+						{/* eslint-disable-next-line @next/next/no-img-element */}
+						<img
+							src={image}
+							alt={name}
+							className="h-36 w-36 rounded-3xl border-4 border-background bg-muted object-cover object-top shadow-xl sm:h-44 sm:w-44"
+						/>
+						<span
+							aria-hidden
+							className="absolute -bottom-1 -right-1 h-5 w-5 rotate-45 border-4 border-background bg-primary"
+						/>
+					</div>
+					<div className="min-w-0 pb-1">
+						<p className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-accent-foreground">
+							{roleAtACMHITK}
+						</p>
+						<DialogTitle className="mt-3 font-display text-3xl font-semibold leading-[1.1] tracking-tight sm:text-[2.1rem]">
+							{name}
+						</DialogTitle>
+						<DialogDescription className="mt-1.5 text-sm text-muted-foreground">
+							{isAlumni && currentRole ? currentRole : roleAtHITK}
+						</DialogDescription>
+					</div>
+				</div>
+
+				{member.socials.length > 0 && (
+					<div className="mt-6 flex flex-wrap gap-2">
+						{member.socials.map((s) => (
+							<a
+								key={s.url}
+								href={s.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="inline-flex h-10 items-center gap-2 rounded-full border border-border px-4 text-sm transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground [&_svg]:h-4 [&_svg]:w-4"
+							>
+								{s.icon}
+								{s.name}
+							</a>
+						))}
+					</div>
+				)}
+			</div>
+
+			{/* Tabs */}
+			<div className="mt-8 border-t border-border">
+				{tabs.length > 1 && (
+					<div className="flex gap-6 border-b border-border px-6 sm:px-8" role="tablist">
+						{tabs.map((t) => (
+							<button
+								key={t.id}
+								type="button"
+								role="tab"
+								aria-selected={tab === t.id}
+								onClick={() => setTab(t.id)}
+								className={cn(
+									'relative py-4 font-mono text-xs uppercase tracking-[0.16em] transition-colors',
+									tab === t.id
+										? 'text-foreground'
+										: 'text-muted-foreground hover:text-foreground'
+								)}
+							>
+								{t.label}
+								{tab === t.id && (
+									<motion.span
+										layoutId={`profile-tab-${name}`}
+										className="absolute inset-x-0 -bottom-px h-0.5 bg-primary"
+									/>
+								)}
+							</button>
+						))}
+					</div>
+				)}
+				<AnimatePresence mode="wait">
+					<motion.div
+						key={tab}
+						initial={{ opacity: 0, y: 8 }}
+						animate={{ opacity: 1, y: 0 }}
+						exit={{ opacity: 0, y: -8 }}
+						transition={{ duration: 0.25 }}
+						className="px-6 py-6 sm:px-8 sm:py-8"
+					>
+						{tabs.length === 1 && <p className="eyebrow mb-3">About</p>}
+						<p className="text-[15px] leading-relaxed text-muted-foreground">
+							{tab === 'about' ? bio : achievements}
+						</p>
+					</motion.div>
+				</AnimatePresence>
+			</div>
+		</div>
+	);
+}
+
+export function TeamMemberCard({
+	member,
+	size = 'md',
+}: {
+	member: TeamMember;
+	size?: 'md' | 'lg';
+}) {
+	const { name, roleAtACMHITK, roleAtHITK, currentRole, image } = member;
+	const isAlumni = member.type === 'alumni_faculty' || member.type === 'alumni_student';
+	const subline = isAlumni ? currentRole : roleAtHITK;
+
+	return (
+		<article className="group relative flex h-full flex-row overflow-hidden rounded-2xl sm:flex-col border border-border bg-card transition-colors duration-300 hover:border-foreground/30">
+			<MemberDialog member={member}>
+				<button
+					type="button"
+					data-cursor="view"
+					className="relative block aspect-[4/5] w-[38%] shrink-0 overflow-hidden bg-muted text-left sm:w-full"
+					aria-label={`View profile of ${name}`}
+				>
+					{/* eslint-disable-next-line @next/next/no-img-element */}
+					<img
+						src={image}
+						alt={name}
+						loading="lazy"
+						className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+					/>
+					<span className="absolute bottom-3 right-3 flex h-9 w-9 scale-0 items-center justify-center rounded-full bg-background text-foreground transition-transform duration-300 ease-out group-hover:scale-100">
+						<ArrowUpRight className="h-4 w-4" />
+					</span>
+				</button>
+			</MemberDialog>
+			<div
+				className={cn(
+					'flex flex-1 flex-col',
+					'justify-center sm:justify-start',
+					size === 'lg' ? 'p-4 sm:p-6' : 'p-4 sm:p-5'
+				)}
+			>
+				<MemberDialog member={member}>
+					<button
+						type="button"
+						className="block w-full text-left"
+						aria-label={`Read ${name}'s profile`}
+					>
+						<span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-primary sm:text-[11px]">
+							{roleAtACMHITK}
+						</span>
+						<span
+							className={cn(
+								'mt-1.5 block font-display font-semibold leading-snug tracking-tight transition-colors group-hover:text-primary',
+								size === 'lg' ? 'text-xl sm:text-2xl' : 'text-lg'
+							)}
+						>
+							{name}
+						</span>
+						{subline && (
+							<span className="mt-1 line-clamp-2 block text-xs text-muted-foreground sm:text-sm">
+								{subline}
+							</span>
+						)}
+					</button>
+				</MemberDialog>
+				{member.socials.length > 0 && (
+					<Socials member={member} className="-ml-2 pt-3 sm:mt-auto" />
+				)}
+			</div>
+		</article>
 	);
 }

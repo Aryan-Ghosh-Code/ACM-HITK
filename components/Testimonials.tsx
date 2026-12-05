@@ -1,111 +1,166 @@
 'use client';
 
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Card, CardContent } from '@/components/ui/card';
+import { EASE_OUT } from '@/components/motion';
+import { SectionHeading } from '@/components/site/sections';
 import { testimonials } from '@/data/index';
-import { Quote } from 'lucide-react';
-import { useEffect, useRef, useCallback } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 export function Testimonials() {
-	const testimonialRefs = useRef<Array<HTMLDivElement | null>>([]);
+	const [i, setI] = useState(0);
+	const [paused, setPaused] = useState(false);
+	const t = testimonials[i];
 
-	const setTestimonialRef = useCallback(
-		(index: number) => (el: HTMLDivElement | null) => {
-			testimonialRefs.current[index] = el;
-		},
-		[]
-	);
+	const go = (d: number) => {
+		setI((n) => (n + d + testimonials.length) % testimonials.length);
+	};
 
 	useEffect(() => {
-		const observer = new IntersectionObserver(
-			(entries) => {
-				entries.forEach((entry) => {
-					if (entry.isIntersecting) {
-						entry.target.classList.add('opacity-100', 'translate-y-0');
-					}
-				});
-			},
-			{ threshold: 0.1 }
-		);
-
-		const currentRefs = testimonialRefs.current;
-		currentRefs.forEach((ref) => ref && observer.observe(ref));
-
-		return () => {
-			currentRefs.forEach((ref) => ref && observer.unobserve(ref));
-		};
-	}, []);
+		if (paused) return;
+		const id = setTimeout(() => go(1), 4500);
+		return () => clearTimeout(id);
+	}, [i, paused]);
 
 	return (
-		<section className="py-20 px-4 sm:px-6 lg:px-8">
-			<div className="max-w-7xl mx-auto">
-				<div className="text-center mb-12">
-					<h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
-						Alumni Experiences
-					</h2>
-					<p className="text-lg text-muted-foreground">
-						Hear from our past members about their journey with ACM HITK
-					</p>
-				</div>
-
-				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-					{testimonials.map((testimonial, index) => (
-						<div
-							key={index}
-							ref={setTestimonialRef(index)}
-							className="opacity-0 translate-y-4 transition-all duration-500 ease-out"
-							style={{
-								transitionDelay: `${index * 100}ms`,
-							}}
-						>
-							<Card className="h-full group overflow-hidden transition-all duration-300 hover:shadow-lg border-border/30 hover:border-blue-500/30 dark:hover:border-teal-500/30 flex flex-col">
-								<div className="relative h-32 bg-gradient-to-r from-blue-500/10 to-teal-500/10">
-									<div className="absolute inset-0 bg-gradient-to-t from-background to-transparent z-10" />
-									<div className="absolute -bottom-12 left-1/2 -translate-x-1/2 z-20 w-28 h-28">
-										<div className="relative h-full w-full">
-											<div className="absolute inset-0 rounded-full bg-gradient-to-br from-blue-500 to-teal-500 p-0.5">
-												<div className="h-full w-full rounded-full bg-background p-0.5">
-													<Avatar className="h-full w-full border-2 border-background shadow-lg group-hover:scale-105 transition-transform duration-500">
-														<AvatarImage
-															src={testimonial.image}
-															alt={testimonial.name}
-															className="object-cover"
-														/>
-														<AvatarFallback className="bg-gradient-to-br from-blue-500 to-teal-500 text-2xl text-white">
-															{testimonial.name
-																.split(' ')
-																.map((n) => n[0])
-																.join('')}
-														</AvatarFallback>
-													</Avatar>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-
-								<CardContent className="pt-16 pb-6 px-6 flex-1 flex flex-col">
-									<div className="flex-1 overflow-y-auto">
-										<Quote className="h-7 w-7 mx-auto text-blue-500/30 dark:text-teal-500/30 mb-4 group-hover:scale-110 transition-transform duration-300" />
-										<p className="text-foreground/80 dark:text-foreground/80 leading-relaxed italic text-sm md:text-base">
-											"{testimonial.testimonial}"
-										</p>
-									</div>
-
-									<div className="mt-6 text-center">
-										<h4 className="text-lg font-bold text-foreground">
-											{testimonial.name}
-										</h4>
-										<div className="mt-1">
-											<p className="text-sm text-muted-foreground font-medium">
-												{testimonial.role}
-											</p>
-										</div>
-									</div>
-								</CardContent>
-							</Card>
+		<section className="border-y border-border bg-secondary/50">
+			<div className="container-page py-24 md:py-32">
+				<SectionHeading
+					index="02"
+					eyebrow="Alumni voices"
+					title="Heard from those who've been here."
+					highlight={['been']}
+				/>
+				<div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+					{/* Active voice: portrait beside the quote */}
+					<div className="grid gap-8 lg:grid-cols-[300px_1fr] lg:gap-16">
+						<div className="relative h-28 w-28 overflow-hidden rounded-2xl bg-muted lg:h-full lg:min-h-[380px] lg:w-full">
+							<AnimatePresence initial={false}>
+								{/* eslint-disable-next-line @next/next/no-img-element */}
+								<motion.img
+									key={t.name}
+									src={t.image}
+									alt={t.name}
+									initial={{ opacity: 0, scale: 1.06 }}
+									animate={{ opacity: 1, scale: 1 }}
+									exit={{ opacity: 0 }}
+									transition={{ duration: 0.6, ease: EASE_OUT }}
+									className="absolute inset-0 h-full w-full object-cover object-top"
+								/>
+							</AnimatePresence>
 						</div>
-					))}
+
+						<div className="flex min-w-0 flex-col justify-between gap-8">
+							{/* All quotes share one grid cell, so the height never jumps */}
+							<div className="grid">
+								{testimonials.map((p, idx) => (
+									<motion.figure
+										key={p.name}
+										aria-hidden={idx !== i}
+										initial={false}
+										animate={
+											idx === i
+												? { opacity: 1, y: 0, visibility: 'visible' }
+												: {
+														opacity: 0,
+														y: 16,
+														transitionEnd: { visibility: 'hidden' },
+													}
+										}
+										transition={{
+											duration: 0.5,
+											ease: EASE_OUT,
+											delay: idx === i ? 0.15 : 0,
+										}}
+										className="flex flex-col [grid-area:1/1]"
+									>
+										<span
+											aria-hidden
+											className="h-8 select-none font-display text-7xl font-bold leading-none text-primary"
+										>
+											&ldquo;
+										</span>
+										<blockquote className="mt-4 text-pretty font-display text-xl font-medium leading-relaxed tracking-tight md:text-2xl md:leading-relaxed">
+											{p.testimonial}
+										</blockquote>
+										<figcaption className="mt-8 border-l-2 border-primary pl-4">
+											<p className="font-semibold">{p.name}</p>
+											<p className="mt-0.5 text-sm text-muted-foreground">
+												{p.role}
+											</p>
+										</figcaption>
+									</motion.figure>
+								))}
+							</div>
+
+							<div className="flex items-center gap-4">
+								<button
+									type="button"
+									onClick={() => go(-1)}
+									aria-label="Previous testimonial"
+									className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+								>
+									<ArrowLeft className="h-4 w-4" />
+								</button>
+								<button
+									type="button"
+									onClick={() => go(1)}
+									aria-label="Next testimonial"
+									className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+								>
+									<ArrowRight className="h-4 w-4" />
+								</button>
+								<span className="ml-auto font-mono text-xs tabular-nums text-muted-foreground">
+									<span className="text-foreground">
+										{String(i + 1).padStart(2, '0')}
+									</span>{' '}
+									/ {String(testimonials.length).padStart(2, '0')}
+								</span>
+							</div>
+						</div>
+					</div>
+
+					{/* People: the active one carries the auto-advance progress on its rule */}
+					<div className="mt-14 flex gap-3 sm:gap-5">
+						{testimonials.map((p, idx) => (
+							<button
+								key={p.name}
+								type="button"
+								aria-label={p.name}
+								aria-current={idx === i}
+								onClick={() => setI(idx)}
+								className="group min-w-0 flex-1 text-left"
+							>
+								<span className="block h-0.5 overflow-hidden bg-border transition-colors group-hover:bg-muted-foreground/50">
+									{idx === i && (
+										<motion.span
+											key={`${i}-${paused}`}
+											className="block h-full origin-left bg-primary"
+											initial={{ scaleX: paused ? 1 : 0 }}
+											animate={{ scaleX: 1 }}
+											transition={{
+												duration: paused ? 0 : 4.5,
+												ease: 'linear',
+											}}
+										/>
+									)}
+								</span>
+								<span className="mt-4 flex items-center justify-center gap-3 md:justify-start">
+									{/* eslint-disable-next-line @next/next/no-img-element */}
+									<img
+										src={p.image}
+										alt=""
+										className={`h-10 w-10 shrink-0 rounded-full object-cover transition-all duration-300 ${idx === i ? '' : 'opacity-50 grayscale group-hover:opacity-100 group-hover:grayscale-0'}`}
+									/>
+									<span
+										className={`hidden truncate text-sm font-medium transition-colors md:block ${idx === i ? 'text-foreground' : 'text-muted-foreground group-hover:text-foreground'}`}
+									>
+										{p.name}
+									</span>
+								</span>
+							</button>
+						))}
+					</div>
 				</div>
 			</div>
 		</section>

@@ -1,80 +1,92 @@
 import { TeamMemberCard } from '@/components/TeamMemberCard';
-import { AnimatedBackground } from '@/components/animated-background';
-import { Navigation } from '@/components/navigation';
-import { Separator } from '@/components/ui/separator';
+import { Stagger, StaggerItem } from '@/components/motion';
+import { CtaBand, PageHeader, SectionHeading } from '@/components/site/sections';
 import { currentTeam } from '@/data/index';
 import { TeamMember } from '@/types';
 
+export const metadata = { title: 'Team' };
+
+const BOARD_ROLE = 'Board Member';
+
 export default function TeamPage() {
-	// Separate faculty and students
-	const faculty = currentTeam.filter((member) => member.type === 'faculty') as TeamMember[];
-	const students = currentTeam.filter((member) => member.type === 'student') as TeamMember[];
+	const faculty = currentTeam.filter((m) => m.type === 'faculty') as TeamMember[];
+	const students = currentTeam.filter((m) => m.type === 'student') as TeamMember[];
+	const officers = students.filter((m) => m.roleAtACMHITK !== BOARD_ROLE);
+	const board = students.filter((m) => m.roleAtACMHITK === BOARD_ROLE);
 
 	return (
-		<div className="min-h-screen">
-			<Navigation />
-			<AnimatedBackground />
+		<>
+			<PageHeader
+				path="team"
+				index="04"
+				title="The people behind the chapter."
+				highlight={['people']}
+				description="Faculty who guide us, office bearers who lead, and a board that plans, builds and runs everything you see, from posters to podiums."
+			/>
 
-			<main className="min-h-screen pt-24">
-				{/* Hero Section */}
-				<section className="py-20 px-4 sm:px-6 lg:px-8 relative">
-					<div className="absolute inset-x-0 top-0 h-96 bg-gradient-to-br from-blue-500/20 via-teal-500/20 to-transparent blur-3xl animate-pulse" />
+			<section className="container-page py-24 md:py-28">
+				<SectionHeading
+					index="01"
+					eyebrow="Faculty"
+					title="Guided by experience."
+					highlight={['experience']}
+					description="Our patron and faculty sponsor keep the chapter connected to research and to the wider ACM community."
+				/>
+				<Stagger className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:max-w-4xl">
+					{faculty.map((m) => (
+						<StaggerItem key={m.name} className="h-full">
+							<TeamMemberCard member={m} size="lg" />
+						</StaggerItem>
+					))}
+				</Stagger>
+			</section>
 
-					<div className="max-w-4xl mx-auto text-center relative">
-						<div className="animate-in slide-in-from-bottom-10 duration-1000">
-							<h1 className="text-4xl lg:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
-								Meet Our Team
-							</h1>
-							<p className="text-xl text-muted-foreground leading-relaxed">
-								The passionate individuals driving innovation and excellence at ACM
-								HITK.
-							</p>
-						</div>
-					</div>
-				</section>
-
-				{/* Faculty Section */}
-				<section className="py-12 max-w-7xl mx-auto">
-					<div className="text-center mb-10">
-						<h2 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent mb-2">
-							Faculty Advisors
-						</h2>
-						<p className="text-gray-600 dark:text-gray-400">
-							Guiding us with their expertise and vision
-						</p>
-					</div>
-
-					<div className="grid grid-cols-1 gap-8 max-w-2xl mx-auto">
-						{faculty.map((member, index) => (
-							<div key={index} className="w-full">
-								<TeamMemberCard member={member} />
-							</div>
+			<section className="border-t border-border bg-secondary/40">
+				<div className="container-page py-24 md:py-28">
+					<SectionHeading
+						index="02"
+						eyebrow="Office bearers"
+						title="The core that leads."
+						highlight={['leads']}
+						description={`${officers.length} chapter officers who set the direction for the session and keep the chapter running.`}
+					/>
+					<Stagger
+						className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
+						gap={0.07}
+					>
+						{officers.map((m) => (
+							<StaggerItem key={m.name} className="h-full">
+								<TeamMemberCard member={m} size="lg" />
+							</StaggerItem>
 						))}
-					</div>
-				</section>
+					</Stagger>
+				</div>
+			</section>
 
-				<Separator className="my-12 max-w-3xl mx-auto" />
+			<section className="container-page py-24 md:py-28">
+				<SectionHeading
+					index="03"
+					eyebrow="Board members"
+					title="The crew behind every event."
+					highlight={['crew']}
+					description={`${board.length} board members across years and branches, handling design, outreach, logistics and tech.`}
+				/>
+				<Stagger className="grid gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4" gap={0.05}>
+					{board.map((m) => (
+						<StaggerItem key={m.name} className="h-full">
+							<TeamMemberCard member={m} />
+						</StaggerItem>
+					))}
+				</Stagger>
+			</section>
 
-				{/* Students Section */}
-				<section className="py-12 max-w-7xl mx-auto">
-					<div className="text-center mb-10">
-						<h2 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent mb-2">
-							Board Members
-						</h2>
-						<p className="text-gray-600 dark:text-gray-400">
-							The driving force behind our chapter's success
-						</p>
-					</div>
-
-					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-						{students.map((member, index) => (
-							<div key={index}>
-								<TeamMemberCard member={member} />
-							</div>
-						))}
-					</div>
-				</section>
-			</main>
-		</div>
+			<CtaBand
+				eyebrow="Open roles every year"
+				title="Want your face on this page?"
+				description="Board positions open each session. Join the chapter, get involved, and step up."
+				primary={{ label: 'Join the chapter', href: '/join' }}
+				secondary={{ label: 'Meet past members', href: '/past-members' }}
+			/>
+		</>
 	);
 }

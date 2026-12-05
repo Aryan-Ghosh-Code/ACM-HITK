@@ -1,20 +1,26 @@
 'use client';
 
-import {
-	Carousel,
-	CarouselContent,
-	CarouselItem,
-	CarouselNext,
-	CarouselPrevious,
-} from '../ui/carousel';
-import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { formatCurrency } from '@/lib/utils';
+import { TypeTag } from '@/components/Events/EventCard';
+import { EventDetails } from '@/components/Events/EventDetails';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
+import { cardText, formatMoney, sessionOf } from '@/lib/events';
+import { cn } from '@/lib/utils';
 import { Event } from '@/types';
 import { format, parseISO } from 'date-fns';
-import { X, ExternalLink, Calendar, Clock, MapPin, Users, Trophy } from 'lucide-react';
-import Image from 'next/image';
-import Link from 'next/link';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+	ArrowUpRight,
+	Calendar,
+	ChevronLeft,
+	ChevronRight,
+	Clock,
+	FileText,
+	MapPin,
+	Maximize2,
+	Trophy,
+	X,
+} from 'lucide-react';
+import { useEffect, useState, useRef } from 'react';
 
 type EventModalProps = {
 	isOpen: boolean;
@@ -22,312 +28,443 @@ type EventModalProps = {
 	event: Event | null;
 };
 
+function MetaItem({
+	icon: Icon,
+	label,
+	children,
+}: {
+	icon: typeof Calendar;
+	label: string;
+	children: React.ReactNode;
+}) {
+	return (
+		<div className="min-w-0">
+			<p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+				<Icon className="h-3 w-3 text-primary" />
+				{label}
+			</p>
+			<p className="mt-1.5 text-[15px] font-medium leading-snug text-foreground">
+				{children}
+			</p>
+		</div>
+	);
+}
+
+/**
+ * Posters sit on a dotted "pinboard" at their natural aspect ratio, pinned
+ * with a strip of tape and a slight tilt, so portrait and landscape posters
+ * both look intentional instead of letterboxed. Clicking one opens it at
+ * full size inside the dialog.
+ */
+function PosterBoard({
+	banners,
+	title,
+	onZoom,
+}: {
+	banners: string[];
+	title: string;
+	onZoom: (i: number) => void;
+}) {
+	const tilt = ['-rotate-[1.5deg]', 'rotate-[1.2deg]', '-rotate-[0.8deg]', 'rotate-[1.8deg]'];
+	const many = banners.length > 1;
+	const track = useRef<HTMLDivElement>(null);
+	const drag = useRef({ down: false, moved: false, x: 0, left: 0, from: 0 });
+	const [active, setActive] = useState(0);
+
+	const goTo = (i: number) => {
+		const el = track.current;
+		const item = el?.children[Math.max(0, Math.min(banners.length - 1, i))] as HTMLElement;
+		if (!el || !item) return;
+		el.scrollTo({
+			left: item.offsetLeft - (el.clientWidth - item.offsetWidth) / 2,
+			behavior: 'smooth',
+		});
+	};
+
+	const onScroll = () => {
+		const el = track.current;
+		if (!el) return;
+		if (el.scrollLeft <= 8) return setActive(0);
+		if (el.scrollLeft >= el.scrollWidth - el.clientWidth - 8)
+			return setActive(banners.length - 1);
+		const mid = el.scrollLeft + el.clientWidth / 2;
+		const dist = Array.from(el.children as HTMLCollectionOf<HTMLElement>).map((c) =>
+			Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid)
+		);
+		setActive(dist.indexOf(Math.min(...dist)));
+	};
+
+	// Touch swipes scroll natively; this adds click-and-drag for a mouse.
+	const endDrag = (x: number) => {
+		const d = drag.current;
+		if (!d.down) return;
+		d.down = false;
+		if (d.moved && Math.abs(x - d.x) > 40) goTo(d.from + (x < d.x ? 1 : -1));
+		else if (d.moved) goTo(d.from);
+	};
+
+	const arrow =
+		'inline-flex h-10 w-10 items-center justify-center rounded-full border border-border transition-colors hover:bg-foreground hover:text-background disabled:pointer-events-none disabled:opacity-30';
+
+	return (
+		<div className="relative overflow-hidden">
+			<div
+				ref={track}
+				onScroll={many ? onScroll : undefined}
+				onPointerDown={(e) => {
+					if (!many || e.pointerType !== 'mouse' || e.button !== 0) return;
+					drag.current = {
+						down: true,
+						moved: false,
+						x: e.clientX,
+						left: e.currentTarget.scrollLeft,
+						from: active,
+					};
+				}}
+				onPointerMove={(e) => {
+					const d = drag.current;
+					if (!d.down) return;
+					if (!d.moved && Math.abs(e.clientX - d.x) > 6) {
+						d.moved = true;
+						e.currentTarget.setPointerCapture(e.pointerId);
+						e.currentTarget.style.scrollSnapType = 'none';
+					}
+					if (d.moved) e.currentTarget.scrollLeft = d.left - (e.clientX - d.x);
+				}}
+				onPointerUp={(e) => {
+					e.currentTarget.style.scrollSnapType = '';
+					endDrag(e.clientX);
+				}}
+				onPointerCancel={(e) => {
+					e.currentTarget.style.scrollSnapType = '';
+					drag.current.down = false;
+				}}
+				onDragStart={(e) => e.preventDefault()}
+				className={cn(
+					'relative flex gap-8 px-6 pb-6 pt-10 sm:px-10',
+					many
+						? 'cursor-grab snap-x snap-mandatory select-none overflow-x-auto [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden'
+						: 'justify-center'
+				)}
+			>
+				{banners.map((src, i) => (
+					<button
+						key={src}
+						type="button"
+						data-cursor="view"
+						onClick={() => {
+							// A drag must not open the zoom view.
+							if (drag.current.moved) drag.current.moved = false;
+							else onZoom(i);
+						}}
+						className={cn(
+							'group relative shrink-0 snap-center transition-transform duration-500 ease-out hover:rotate-0 hover:scale-[1.02]',
+							tilt[i % tilt.length]
+						)}
+						aria-label={`Enlarge poster ${i + 1}`}
+					>
+						{/* tape */}
+						<span
+							aria-hidden
+							className="absolute -top-3 left-1/2 z-10 h-6 w-20 -translate-x-1/2 rotate-[-4deg] bg-highlight/80"
+						/>
+						{/* eslint-disable-next-line @next/next/no-img-element */}
+						<img
+							src={src}
+							alt={`${title}, poster ${i + 1}`}
+							className={cn(
+								'block w-auto rounded-md border-[6px] border-background object-contain shadow-[0_18px_40px_-12px_rgba(0,0,0,0.45)]',
+								banners.length > 1
+									? 'max-h-[42vh] max-w-[78vw] sm:max-w-[520px]'
+									: 'max-h-[46vh] max-w-full'
+							)}
+						/>
+						<span className="absolute bottom-3 right-3 flex h-9 w-9 scale-0 items-center justify-center rounded-full bg-foreground text-background transition-transform duration-300 group-hover:scale-100">
+							<Maximize2 className="h-4 w-4" />
+						</span>
+					</button>
+				))}
+			</div>
+			{many ? (
+				<div className="flex items-center justify-center gap-4 pb-4">
+					<button
+						type="button"
+						onClick={() => goTo(active - 1)}
+						disabled={active === 0}
+						aria-label="Previous poster"
+						className={arrow}
+					>
+						<ChevronLeft className="h-4 w-4" />
+					</button>
+					<span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+						Poster {active + 1} of {banners.length}
+					</span>
+					<button
+						type="button"
+						onClick={() => goTo(active + 1)}
+						disabled={active === banners.length - 1}
+						aria-label="Next poster"
+						className={arrow}
+					>
+						<ChevronRight className="h-4 w-4" />
+					</button>
+				</div>
+			) : (
+				<p className="relative pb-4 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+					Tap the poster to enlarge
+				</p>
+			)}
+		</div>
+	);
+}
+
+function PosterZoom({
+	banners,
+	index,
+	title,
+	onClose,
+	onIndex,
+}: {
+	banners: string[];
+	index: number | null;
+	title: string;
+	onClose: () => void;
+	onIndex: (i: number) => void;
+}) {
+	const many = banners.length > 1;
+	return (
+		<AnimatePresence>
+			{index !== null && (
+				<motion.div
+					key="zoom"
+					initial={{ opacity: 0 }}
+					animate={{ opacity: 1 }}
+					exit={{ opacity: 0 }}
+					transition={{ duration: 0.25 }}
+					className="absolute inset-0 z-30 flex items-center justify-center bg-ink/95 p-4 sm:p-8"
+					onClick={onClose}
+				>
+					<motion.img
+						key={banners[index]}
+						src={banners[index]}
+						alt={`${title}, poster ${index + 1}`}
+						initial={{ scale: 0.92, opacity: 0 }}
+						animate={{ scale: 1, opacity: 1 }}
+						transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+						className="max-h-full max-w-full rounded-md object-contain"
+						onClick={(e) => e.stopPropagation()}
+					/>
+					<button
+						type="button"
+						onClick={onClose}
+						className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-ink-foreground text-ink"
+						aria-label="Close poster"
+					>
+						<X className="h-4 w-4" />
+					</button>
+					{many && (
+						<>
+							<button
+								type="button"
+								onClick={(e) => {
+									e.stopPropagation();
+									onIndex((index - 1 + banners.length) % banners.length);
+								}}
+								className="absolute left-4 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-ink-foreground/30 text-ink-foreground hover:bg-ink-foreground hover:text-ink"
+								aria-label="Previous poster"
+							>
+								<ChevronLeft className="h-4 w-4" />
+							</button>
+							<button
+								type="button"
+								onClick={(e) => {
+									e.stopPropagation();
+									onIndex((index + 1) % banners.length);
+								}}
+								className="absolute right-4 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-ink-foreground/30 text-ink-foreground hover:bg-ink-foreground hover:text-ink"
+								aria-label="Next poster"
+							>
+								<ChevronRight className="h-4 w-4" />
+							</button>
+						</>
+					)}
+				</motion.div>
+			)}
+		</AnimatePresence>
+	);
+}
+
 export function EventModal({ isOpen, onClose, event }: EventModalProps) {
-	const getFileType = (url: string) => {
-		const ext = url.split('.').pop()?.split('?')[0]?.toUpperCase();
-		return ext || 'FILE';
-	};
+	const [now, setNow] = useState<number | null>(null);
+	const [zoom, setZoom] = useState<number | null>(null);
+	useEffect(() => {
+		setNow(Date.now());
+		setZoom(null);
+	}, [isOpen, event]);
 
-	const getFileTypeStyle = (type: string) => {
-		switch (type) {
-			case 'PDF':
-				return 'bg-gradient-to-r from-red-50 to-red-100/80 text-red-700 border-red-200/50 dark:from-red-900/30 dark:to-red-800/20 dark:border-red-700/30 dark:text-red-300';
-
-			case 'PPT':
-			case 'PPTX':
-				return 'bg-gradient-to-r from-orange-50 to-orange-100/80 text-orange-700 border-orange-200/50 dark:from-orange-900/30 dark:to-orange-800/20 dark:border-orange-700/30 dark:text-orange-300';
-
-			case 'DOC':
-			case 'DOCX':
-				return 'bg-gradient-to-r from-blue-50 to-blue-100/80 text-blue-700 border-blue-200/50 dark:from-blue-900/30 dark:to-blue-800/20 dark:border-blue-700/30 dark:text-blue-300';
-
-			default:
-				return 'bg-gradient-to-r from-gray-50 to-gray-100/80 text-gray-700 border-gray-200/50 dark:from-gray-900/30 dark:to-gray-800/20 dark:border-gray-700/30 dark:text-gray-300';
-		}
-	};
 	if (!event) return null;
 
-	const hasMultipleBanners =
-		Array.isArray(event.bannerImages) && event.bannerImages.length > 1;
+	const getFileType = (url: string) =>
+		url.split('.').pop()?.split('?')[0]?.toUpperCase() || 'FILE';
+	const banners = event.bannerImages ?? [];
+	const deadline = event.registration_deadline ? new Date(event.registration_deadline) : null;
+	const deadlinePassed = !!deadline && now !== null && now > deadline.getTime();
+	const canRegister = event.status === 'open' && !!event.registration_link && !deadlinePassed;
 
 	return (
 		<Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
 			<DialogContent
-				className="w-[95vw] max-w-4xl max-h-[90vh] overflow-y-auto mx-2 sm:mx-4 p-0"
 				hideCloseButton
+				onEscapeKeyDown={(e) => {
+					if (zoom !== null) {
+						e.preventDefault();
+						setZoom(null);
+					}
+				}}
+				className="max-h-[92vh] w-[95vw] max-w-4xl gap-0 overflow-hidden rounded-3xl border-border p-0 sm:rounded-3xl"
 			>
-				{/* ── Fixed sticky header: Title + Close ── */}
-				<DialogHeader className="sticky top-0 z-20 bg-background/95 backdrop-blur-sm border-b border-border/60 px-4 sm:px-6 py-3">
-					{/* Title row */}
-					<div className="flex items-start justify-between gap-3">
-						<DialogTitle className="text-lg sm:text-xl font-bold leading-snug break-words pr-2 flex-1">
-							{event.title}
-						</DialogTitle>
-
-						<Button
-							variant="ghost"
-							size="icon"
+				<div className="relative max-h-[92vh] overflow-y-auto overscroll-contain">
+					{/* Header */}
+					<div className="sticky top-0 z-20 flex items-start justify-between gap-4 border-b border-border bg-background/95 p-5 backdrop-blur-sm sm:px-8 sm:py-6">
+						<div className="min-w-0">
+							<div className="flex flex-wrap items-center gap-3">
+								<TypeTag>{event.type}</TypeTag>
+								{sessionOf(event) && (
+									<span className="font-mono text-[11px] text-muted-foreground">
+										Session {sessionOf(event)}
+									</span>
+								)}
+							</div>
+							<DialogTitle className="mt-3 font-display text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
+								{event.title.trim()}
+							</DialogTitle>
+							<DialogDescription className="sr-only">
+								{cardText(event) || event.type}
+							</DialogDescription>
+						</div>
+						<button
+							type="button"
 							onClick={onClose}
-							className="h-8 w-8 flex-shrink-0 rounded-full"
+							className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border transition-colors hover:bg-foreground hover:text-background"
+							aria-label="Close"
 						>
 							<X className="h-4 w-4" />
-							<span className="sr-only">Close</span>
-						</Button>
+						</button>
 					</div>
 
-					{/* Meta row */}
-					<div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-muted-foreground mt-1.5">
-						<div
-							className={`relative z-10 inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium border backdrop-blur-sm
-                              ${
-								event.type === 'Workshop'
-									? 'bg-gradient-to-r from-blue-50 to-blue-100/80 text-blue-700 border-blue-200/50 dark:from-blue-900/30 dark:to-blue-800/20 dark:border-blue-700/30 dark:text-blue-300'
-									: event.type === 'Seminar'
-									? 'bg-gradient-to-r from-purple-50 to-purple-100/80 text-purple-700 border-purple-200/50 dark:from-purple-900/30 dark:to-purple-800/20 dark:border-purple-700/30 dark:text-purple-300'
-									: 'bg-gradient-to-r from-teal-50 to-teal-100/80 text-teal-700 border-teal-200/50 dark:from-teal-900/30 dark:to-teal-800/20 dark:border-teal-700/30 dark:text-teal-300'
-							}`}
-						>
-							{event.type}
-						</div>
-						<span className="hidden sm:inline">•</span>
-						<span className="whitespace-nowrap">{event.date}</span>
-						{event.location && (
-							<>
-								<span className="hidden sm:inline">•</span>
-								<span className="whitespace-nowrap">{event.location}</span>
-							</>
-						)}
-						{event.attendees && event.attendees > 0 && (
-							<>
-								<span className="hidden sm:inline">•</span>
-								<span className="whitespace-nowrap">{event.attendees} attendees</span>
-							</>
-						)}
-					</div>
-				</DialogHeader>
-
-				{/* ── Scrollable body ── */}
-				<div className="space-y-6 py-4 px-4 sm:px-6">
-					{/* Banner Image – single */}
-					{Array.isArray(event?.bannerImages) && event.bannerImages.length === 1 && (
-						<div className="flex justify-center items-center -mx-4 sm:-mx-6 bg-muted/20">
-							<Image
-								src={event.bannerImages[0]}
-								alt={event.title}
-								width={0}
-								height={0}
-								sizes="100vw"
-								style={{ width: 'auto', height: 'auto', maxHeight: '70vh', maxWidth: '100%' }}
-								className="object-contain"
-								priority
-								onError={(e) => {
-									const container = (e.target as HTMLElement).parentElement;
-									if (container) container.style.display = 'none';
-								}}
-							/>
+					{/* Visual */}
+					{banners.length > 0 ? (
+						<PosterBoard
+							banners={banners}
+							title={event.title.trim()}
+							onZoom={setZoom}
+						/>
+					) : (
+						<div className="relative flex h-44 items-end overflow-hidden border-b border-border bg-ink p-6 text-ink-foreground sm:px-8">
+							<div className="absolute inset-0 bg-dots opacity-20 [--border:0_0%_100%]" />
+							<div className="absolute -right-10 -top-24 h-64 w-64 rotate-45 rounded-[3rem] border-2 border-primary/60" />
+							<div className="absolute right-40 top-8 h-4 w-4 rounded-full bg-highlight" />
+							<p className="relative font-mono text-xs uppercase tracking-[0.2em] text-ink-foreground/60">
+								{event.type}
+							</p>
 						</div>
 					)}
 
-					{/* Banner Images – carousel */}
-					{hasMultipleBanners && (
-						<Carousel opts={{ align: 'center' }} className="relative -mx-4 sm:-mx-6">
-							<CarouselContent>
-								{event.bannerImages!.map((image, index) => (
-									<CarouselItem key={index} className="basis-full">
-										<div className="flex justify-center items-center bg-muted/20 min-h-[200px]">
-											<Image
-												src={image}
-												alt={`${event.title} – image ${index + 1}`}
-												width={1200}
-												height={600}
-												className="w-full h-auto object-contain max-h-[70vh]"
-											/>
-										</div>
-									</CarouselItem>
-								))}
-							</CarouselContent>
-							{/* Controls at bottom center */}
-							<div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-								<CarouselPrevious className="static translate-y-0" />
-								<CarouselNext className="static translate-y-0" />
-							</div>
-						</Carousel>
-					)}
-
-					<div className="space-y-6">
-						<div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-muted/30 p-4 rounded-lg">
-							{event.speaker && event.speaker !== '' && (
-								<div className="flex items-start space-x-2">
-									<Users className="h-5 w-5 mt-0.5 text-blue-500 flex-shrink-0" />
-									<div>
-										<h4 className="font-medium text-foreground text-sm">
-											Speakers
-										</h4>
-										<p className="text-muted-foreground text-sm">
-											{event.speaker}
-										</p>
-									</div>
-								</div>
-							)}
-							{event.date && (
-								<div className="flex items-start space-x-2">
-									<Calendar className="h-5 w-5 mt-0.5 text-blue-500 flex-shrink-0" />
-									<div>
-										<h4 className="font-medium text-foreground text-sm">
-											Date
-										</h4>
-										<p className="text-muted-foreground text-sm">
-											{event.displayDate}
-											{event.time && ` • ${event.time}`}
-										</p>
-									</div>
-								</div>
+					{/* Content */}
+					<div className="space-y-10 p-5 sm:p-8">
+						<div className="grid grid-cols-2 gap-x-6 gap-y-5 border-y border-border py-5 lg:grid-cols-4">
+							<MetaItem icon={Calendar} label="Date">
+								{event.displayDate || event.date}
+							</MetaItem>
+							{event.time && (
+								<MetaItem icon={Clock} label="Time">
+									{event.time}
+								</MetaItem>
 							)}
 							{event.location && event.location !== 'TBA' && (
-								<div className="flex items-start space-x-2">
-									<MapPin className="h-5 w-5 mt-0.5 text-blue-500 flex-shrink-0" />
-									<div>
-										<h4 className="font-medium text-foreground text-sm">
-											Location
-										</h4>
-										<p className="text-muted-foreground text-sm">
-											{event.location}
-										</p>
-									</div>
-								</div>
+								<MetaItem icon={MapPin} label="Venue">
+									{event.location}
+								</MetaItem>
 							)}
-							{event.capacity && (
-								<div className="flex items-start space-x-2">
-									<Users className="h-5 w-5 mt-0.5 text-blue-500 flex-shrink-0" />
-									<div>
-										<h4 className="font-medium text-foreground text-sm">
-											Capacity
-										</h4>
-										<p className="text-muted-foreground text-sm">
-											{event.capacity}
-										</p>
-									</div>
-								</div>
-							)}
-							{event.prizepool && event.price_currency && (
-								<div className="flex items-start space-x-2">
-									<Trophy className="h-5 w-5 mt-0.5 text-amber-500 flex-shrink-0" />
-									<div>
-										<h4 className="font-medium text-foreground text-sm">
-											Prize Pool
-										</h4>
-										<p className="text-muted-foreground text-sm font-medium">
-											{formatCurrency(event.prizepool, event.price_currency)}
-										</p>
-									</div>
-								</div>
+							{!!event.prize?.pool && (
+								<MetaItem icon={Trophy} label="Prize pool">
+									{formatMoney(event.prize.pool, event.currency || 'INR')}
+								</MetaItem>
 							)}
 						</div>
 
-						<div className="space-y-4">
+						<EventDetails event={event} />
+
+						{event.attachments && event.attachments.length > 0 && (
 							<div>
-								<h4 className="font-medium text-foreground text-sm sm:text-base mb-2">
-									About the Event
-								</h4>
-								{event.description ? (
-									<div className="prose prose-sm dark:prose-invert prose-p:text-muted-foreground prose-ul:list-disc prose-ul:pl-5 prose-li:my-1 max-w-none">
-										<div
-											className="space-y-4"
-											dangerouslySetInnerHTML={{
-												__html: event.description
-													.replace(/\n\s*\n/g, '</p><p>')
-													.replace(/\n/g, ' '),
-											}}
-										/>
-									</div>
-								) : (
-									<div>{event.cardDescription}</div>
-								)}
-							</div>
-
-							{event.attachments && event.attachments.length > 0 && (
-								<div className="space-y-3">
-									<h4 className="font-medium text-foreground text-sm sm:text-base">
-										Attachments
-									</h4>
-
-									<div className="flex flex-col gap-2">
-										{event.attachments.map((file, index) => (
-											<a
-												key={index}
-												href={file.url}
-												target="_blank"
-												rel="noopener noreferrer"
-												className="w-full"
-											>
-												<Button
-													variant="outline"
-													className="w-full justify-between items-center"
-												>
-													<div className="flex items-center gap-2 min-w-0">
-														<span className="truncate">
-															{file.name}
-														</span>
-
-														<span
-															className={`text-[10px] px-2 py-0.5 rounded-full border backdrop-blur-sm font-medium shrink-0 ${getFileTypeStyle(
-																getFileType(file.url)
-															)}`}
-														>
-															{getFileType(file.url)}
-														</span>
-													</div>
-													<ExternalLink className="h-4 w-4 ml-2" />
-												</Button>
-											</a>
-										))}
-									</div>
-								</div>
-							)}
-
-							<div className="mt-6">
-								{event.registration_link && event.registration_deadline && (
-									<div className="w-full">
-										{new Date() < new Date(event.registration_deadline) ? (
-											<Button
-												asChild
-												className="w-full"
-												disabled={event.status !== 'open'}
-											>
-												<Link
-													href={event.registration_link}
-													target="_blank"
-													rel="noopener noreferrer"
-													className="flex items-center justify-center gap-2"
-												>
-													{event.status === 'open'
-														? 'Register Now'
-														: 'Registration Closed'}
-													<ExternalLink className="h-4 w-4" />
-												</Link>
-											</Button>
-										) : (
-											<Button className="w-full" variant="outline" disabled>
-												Registration Closed
-											</Button>
-										)}
-										<p
-											className={`mt-2 text-sm ${
-												new Date() > new Date(event.registration_deadline)
-													? 'text-red-500 dark:text-red-400'
-													: 'text-muted-foreground'
-											}`}
+								<p className="mb-2 flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-primary">
+									Attachments
+									<span className="h-px flex-1 bg-border" />
+								</p>
+								<div className="space-y-2">
+									{event.attachments.map((file) => (
+										<a
+											key={file.url}
+											href={file.url}
+											target="_blank"
+											rel="noopener noreferrer"
+											className="group flex items-center justify-between gap-3 border-b border-border py-3.5 transition-colors hover:text-primary"
 										>
-											{new Date() > new Date(event.registration_deadline)
-												? 'Registration is now closed'
-												: `Closes: ${format(parseISO(event.registration_deadline), 'MMMM d, yyyy, hh:mm a')} IST`}
-										</p>
+											<span className="flex min-w-0 items-center gap-3">
+												<FileText className="h-4 w-4 shrink-0 text-primary" />
+												<span className="truncate text-sm font-medium">
+													{file.name}
+												</span>
+												<span className="shrink-0 rounded-md bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+													{getFileType(file.url)}
+												</span>
+											</span>
+											<ArrowUpRight className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+										</a>
+									))}
+								</div>
+							</div>
+						)}
+					</div>
+
+					{event.registration_link &&
+						(event.status === 'open' || event.registration_deadline) && (
+							<div className="sticky bottom-0 border-t border-border bg-background/95 p-5 backdrop-blur-sm sm:px-8">
+								{canRegister ? (
+									<a
+										href={event.registration_link}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="group flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary text-sm font-medium text-primary-foreground transition-colors hover:bg-foreground hover:text-background"
+									>
+										Register now
+										<ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />
+									</a>
+								) : (
+									<div className="flex h-12 w-full items-center justify-center rounded-full border border-border text-sm text-muted-foreground">
+										Registration closed
 									</div>
 								)}
+								{deadline && canRegister && (
+									<p className="mt-3 text-center font-mono text-[11px] text-muted-foreground">
+										Closes{' '}
+										{format(
+											parseISO(event.registration_deadline!),
+											'd MMM yyyy, hh:mm a'
+										)}{' '}
+										IST
+									</p>
+								)}
 							</div>
-						</div>
-					</div>
+						)}
 				</div>
+				<PosterZoom
+					banners={banners}
+					index={zoom}
+					title={event.title.trim()}
+					onClose={() => setZoom(null)}
+					onIndex={setZoom}
+				/>
 			</DialogContent>
 		</Dialog>
 	);
