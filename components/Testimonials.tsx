@@ -26,7 +26,7 @@ export function Testimonials() {
 		<section className="border-y border-border bg-secondary/50">
 			<div className="container-page py-24 md:py-32">
 				<SectionHeading
-					index="02"
+					index="03"
 					eyebrow="Alumni voices"
 					title="Heard from those who've been here."
 					highlight={['been']}

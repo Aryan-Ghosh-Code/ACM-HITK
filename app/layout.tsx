@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 		template: `%s · ${CHAPTER_NAME}`,
 	},
 	description:
-		'The official ACM Student Chapter of Heritage Institute of Technology, Kolkata, talks, workshops, competitions and a vibrant community of computing enthusiasts.',
+		'The ACM Student Chapter of Heritage Institute of Technology, Kolkata: talks, workshops, contests and a community of students who love computing.',
 	icons: { icon: '/acmhitk.ico' },
 };
 
@@ -37,7 +37,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
 	const currentDate = new Date();
-	const upcomingEvent = upcomingEvents.find((event) => new Date(event.date) >= currentDate);
+	const upcomingEvent = upcomingEvents.find(
+		(event) => event.showBanner && new Date(event.date) >= currentDate
+	);
 
 	return (
 		<html lang="en" suppressHydrationWarning>

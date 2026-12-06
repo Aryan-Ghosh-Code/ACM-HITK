@@ -5,7 +5,7 @@ export const NAV_LINKS = [
 	{ name: 'Team', href: '/team' },
 	{ name: 'Past Members', href: '/past-members' },
 	{ name: 'Gallery', href: '/photo-gallery' },
-	{ name: 'Meets', href: '/annual-meets' },
+	{ name: 'Annual Meets', href: '/annual-meets' },
 	{ name: 'Contact', href: '/contact' },
 ];
 

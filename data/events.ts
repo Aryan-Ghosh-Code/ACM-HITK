@@ -1,296 +1,24 @@
 import { Event } from '@/types';
 
-
-
-
-/* Brainstorm runs in the same format every year. */
 export const upcomingEvents: Event[] = [
+	/* Placeholder: replace with the real event once it is confirmed. */
 	{
-		title: 'Engineering Real-World Systems: From Hardware to AI to Software',
-		type: 'Industry Interaction Session',
+		title: 'Upcoming Session: Code Auction',
+		type: 'Technical Session',
 		organizer: 'Heritage Institute of Technology ACM Student Chapter',
-		date: '2026-08-24',
-		displayDate: '24th August 2026',
-		time: '12:00 PM - 02:00 PM',
-		location: 'THA Auditorium, The Heritage Academy',
-		summary:
-			'An industry interaction session on engineering real-world systems, covering the journey from hardware and IoT to robotics, AI, and software.',
-		speakers: [
-			{
-				name: 'Arijit Das',
-				credentials:
-					'Co-Founder & Director, Aeonix Research & Innovations LLP · M.Tech, Computer Science, IIT Patna',
-			},
-		],
 		collaborators: ['IQAC-HITK', 'IIC-HITK'],
-		prize: {
-			perks: [
-				'Exciting ACM branded goodies for the winners of the Quiz Session',
-				'Participants upon attending the session will receive E-Certificates and can earn MAR Points',
-			],
-		},
-		status: 'open',
-		registration_link: 'https://forms.gle/F951jYQeno4vT8F48',
-		registration_deadline: '2026-08-24T11:59:00+05:30',
-		attendees: 185,
-		bannerImages: ['/webp/event-banners/Engineering-Real-World-Systems.webp'],
-		photos: {
-			folder: 'ACM-Pics-2026_27/aeonix-arijit-das',
-			files: [
-				'DSC06509.webp',
-				'DSC06514.webp',
-				'DSC06519.webp',
-				'DSC06534.webp',
-				'DSC06536.webp',
-				'DSC06602.webp',
-				'IMG 240826 56.webp',
-				'IMG 240826 57.webp',
-				'IMG 260825.webp',
-				'IMG_1456 (1).webp',
-				'IMG_1459.webp',
-			],
-		},
-	},
-	{
-		title: "Innovista'26: AI for Social Good",
-		type: 'Technical Fest',
-		organizer: 'Heritage Institute of Technology ACM Student Chapter',
-		date: '2026-03-24',
-		displayDate: '24th March 2026',
-		time: '09:00 AM - 05:30 PM',
-		location: 'SV Auditorium, Heritage Institute of Technology',
-		attendees: 165,
+		date: '2027-01-28',
+		// time: 'TBA',
+		displayDate: 'TBA',
+		location: 'Heritage Institute of Technology',
 		summary:
-			'A day dedicated to innovation, ideas, and real-world impact. Supported by ACM India under the Activity-Based Funding (ABF) scheme, the event brings together students and innovators to explore how Artificial Intelligence can be leveraged to solve pressing societal challenges.',
-		speakers: [
-			{
-				name: 'Dr. Sriparna Saha',
-				credentials: 'Associate Professor, IIT Patna · ACM India Eminent Speaker',
-				talkTitle:
-					'Multi-Modal Data Integration and Analysis for Cancer Prognosis Using Machine Learning Models',
-			},
-			{
-				name: 'Dr. Soumya Sen',
-				credentials: 'Assistant Professor, University of Calcutta',
-				talkTitle: 'Automation for All: Agentic AI is the Future',
-			},
-		],
-		subEvents: [
-			{
-				title: "IDEAPOLIS'26: Inter-College Ideathon",
-				summary:
-					'A competitive ideathon where teams present AI-driven solutions addressing real-world societal challenges through innovation and creativity.',
-				format: {
-					rounds: [
-						{
-							title: 'Preliminary Round',
-							description:
-								'Teams submit a short project presentation (PDF). Selected teams are shortlisted for the final round.',
-						},
-						{
-							title: 'Final Round',
-							description:
-								"Shortlisted teams present a 10-minute demo and pitch before a panel of judges during INNOVISTA'26.",
-						},
-					],
-					teamSize: 'Teams of 4',
-					judging:
-						'Final evaluation is based on innovation, feasibility, impact, and presentation quality.',
-				},
-			},
-		],
-		prize: {
-			pool: 14000,
-			perks: [
-				'Mementoes and certificates for participants',
-				'Opportunities to interact with speakers, judges, and innovators',
-			],
-		},
-		notes: [
-			'Registration is mandatory for both attendees and IDEAPOLIS participants.',
-			'Teams must submit their preliminary ideas before the deadline to qualify for the final round.',
-			'Participation certificates will be awarded to attendees who attend all sessions.',
-		],
-		status: 'open',
-		bannerImages: ['/webp/event-banners/Innovista.webp', '/webp/event-banners/Ideapolis.webp'],
-		attachments: [
-			{
-				name: 'Innovista Full Program Schedule',
-				url: '/attachments/Innovista26-Full-Program-Schedule.pdf',
-			},
-			{ name: 'Ideapolis PPT Template', url: '/attachments/Ideapolis-PPT-Template.pptx' },
-		],
-		photos: {
-			folder: 'ACM-Pics-2025_26/innovista',
-			files: [
-				'innovista-0.webp',
-				'innovista-1.webp',
-				'innovista-2.webp',
-				'innovista-3.webp',
-				'innovista-4.webp',
-				'innovista-5.webp',
-				'innovista-6.webp',
-				'innovista-7.webp',
-				'innovista-8.webp',
-				'innovista-9.webp',
-				'innovista-10.webp',
-				'innovista-11.webp',
-				'innovista-12.webp',
-				'innovista-13.webp',
-				'innovista-14.webp',
-				'innovista-15.webp',
-				'innovista-16.webp',
-				'innovista-17.webp',
-				'innovista-18.webp',
-				'innovista-19.webp',
-			],
-		},
-	},
-	{
-		title: "Brainstorm'26",
-		tagline: 'Where Logic Strikes Faster Than Light',
-		type: 'Tech Quiz',
-		organizer: 'Heritage Institute of Technology ACM Student Chapter',
-		date: '2026-03-13',
-		displayDate: '13th March 2026',
-		time: '11:30 AM - 01:30 PM',
-		location: 'ICT Basement Labs, Heritage Institute of Technology',
-		attendees: 61,
-		collaborators: ['DAKSHH: The Annual Techno-Management Fest of HITK', 'IIC-HITK'],
-		summary:
-			"An electrifying flagship challenge under DAKSHH'26, the Annual Techno-Management Fest of HITK. Designed as a high-energy Computer Science showdown, Brainstorm pushes participants beyond traditional quiz or coding formats. Through dynamic, multi-stage rounds, participants tackle challenges that test speed, logic, conceptual depth, and creative problem-solving, making it a true battle of minds.",
-		format: {
-			rounds: [
-				{
-					title: 'Round 1: Rapid Fundamentals',
-					description:
-						'A fast-paced round testing core Computer Science fundamentals and quick problem-solving ability.',
-				},
-				{
-					title: 'Round 2: Applied Concepts',
-					description:
-						'Participants tackle challenges that require applying CS concepts and logical reasoning under time pressure.',
-				},
-				{
-					title: 'Round 3: Core CS Showdown',
-					description:
-						'The final round focuses on deeper Computer Science reasoning and will act as the tie-breaker if scores are equal.',
-				},
-			],
-			judging:
-				'Final rankings will be determined by cumulative performance across all rounds.',
-		},
-		prize: {
-			pool: 10000,
-			perks: [
-				"Exciting goodies and recognition at DAKSHH'26",
-				'An opportunity to showcase your problem-solving skills among the brightest minds on campus',
-			],
-		},
-		notes: [
-			'Registration is mandatory to participate in the event.',
-			'Participants are advised to arrive on time and be ready for a fast-paced competition format.',
-		],
-		status: 'open',
-		registration_link: 'https://www.dakshh-hitk.com/events/69973c71fe82b8a0b28321ee',
-		registration_deadline: '2026-03-12T23:59:00+05:30',
-		bannerImages: ['/webp/event-banners/Brainstorm-2026.webp'],
-		photos: {
-			folder: 'ACM-Pics-2025_26/brainstorm-26',
-			files: [
-				'brainstorm-26-0.webp',
-				'brainstorm-26-1.webp',
-				'brainstorm-26-2.webp',
-				'brainstorm-26-3.webp',
-				'brainstorm-26-4.webp',
-				'brainstorm-26-5.webp',
-				'brainstorm-26-11.webp',
-				'brainstorm-26-6.webp',
-				'brainstorm-26-7.webp',
-				'brainstorm-26-8.webp',
-				'brainstorm-26-9.webp',
-				'brainstorm-26-10.webp',
-			],
-		},
-	},
-	{
-		title: 'TechTussle',
-		tagline: 'Ideas Collide. Arguments Ignite. Minds Dominate.',
-		type: 'Technical Debate',
-		organizer: 'Heritage Institute of Technology ACM Student Chapter',
-		date: '2026-03-14',
-		displayDate: '14th March 2026',
-		time: '09:30 AM - 12:30 PM',
-		location: 'CME 108, Heritage Institute of Technology',
-		attendees: 54,
-		summary:
-			"An intense technical debate arena under DAKSHH'26, the Annual Techno-Management Fest of HITK. Participants clash with ideas, logic, and reasoning, defending their viewpoints and rethinking the future of technology through structured arguments and powerful rebuttals.",
-		format: {
-			rounds: [
-				{
-					title: 'Oxford-Style Debate',
-					description:
-						'The competition follows an Oxford-style debate structure conducted in English, encouraging clear arguments and strong rebuttals.',
-				},
-				{
-					title: 'Dynamic Rounds',
-					description:
-						'The event progresses through multiple competitive rounds where participants debate emerging technology topics.',
-				},
-				{
-					title: 'Spontaneous Topics',
-					description:
-						"Debate topics are revealed shortly before each round to test participants' spontaneity, preparation, and critical thinking.",
-				},
-			],
-			judging:
-				'Winners are decided based on clarity of arguments, logical structure, reasoning strength, and effectiveness of rebuttals.',
-		},
-		currency: 'INR',
-		entryFee: 100,
-		prize: {
-			pool: 8000,
-			perks: [
-				"Exciting goodies and recognition at DAKSHH'26",
-				'An opportunity to showcase debate, reasoning, and public speaking skills',
-			],
-		},
-		notes: [
-			'Registration is mandatory to participate in the event.',
-			'Seats are limited, and early registration is strongly recommended.',
-		],
-		status: 'open',
-		registration_link: 'https://www.dakshh-hitk.com/events/69973c71fe82b8a0b28321ef',
-		registration_deadline: '2026-03-13T23:59:00+05:30',
-		bannerImages: ['/webp/event-banners/Tech-Tussle.webp'],
-		photos: {
-			folder: 'ACM-Pics-2025_26/techtussle',
-			files: [
-				'techtussle-0.webp',
-				'techtussle-1.webp',
-				'techtussle-2.webp',
-				'techtussle-3.webp',
-				'techtussle-4.webp',
-				'techtussle-5.webp',
-				'techtussle-6.webp',
-				'techtussle-7.webp',
-				'techtussle-8.webp',
-				'techtussle-9.webp',
-				'techtussle-10.webp',
-				'techtussle-11.webp',
-				'techtussle-12.webp',
-				'techtussle-13.webp',
-				'techtussle-14.webp',
-				'techtussle-15.webp',
-				'techtussle-16.webp',
-				'techtussle-17.webp',
-				'techtussle-18.webp',
-				'techtussle-19.webp',
-			],
-		},
+			'The prompts are gone. The answers remain. Uncover the lost prompts through the ultimate mind game showdown. Details for this upcoming event will be announced soon. Stay tuned for updates and get ready to test your problem-solving skills in this exciting session!',
+		showBanner: false,
+		bannerImages: ['/webp/event-banners/Code-Auction.webp'],
 	},
 ];
 
+/** All events, newest first. */
 export const pastEvents: Event[] = [
 	/* ─── 2026-27 ─────────────────────────────────────────────────────── */
 	{
@@ -424,8 +152,291 @@ So the question becomes: when does a pen-and-paper proof of correctness of such 
 			],
 		},
 	},
-
+	{
+		title: 'Engineering Real-World Systems: From Hardware to AI to Software',
+		type: 'Industry Interaction Session',
+		organizer: 'Heritage Institute of Technology ACM Student Chapter',
+		date: '2026-08-24',
+		displayDate: '24th August 2026',
+		time: '12:00 PM - 02:00 PM',
+		location: 'THA Auditorium, The Heritage Academy',
+		summary:
+			'An industry interaction session on engineering real-world systems, covering the journey from hardware and IoT to robotics, AI, and software.',
+		speakers: [
+			{
+				name: 'Arijit Das',
+				credentials:
+					'Co-Founder & Director, Aeonix Research & Innovations LLP · M.Tech, Computer Science, IIT Patna',
+			},
+		],
+		collaborators: ['IQAC-HITK', 'IIC-HITK'],
+		prize: {
+			perks: [
+				'Exciting ACM branded goodies for the winners of the Quiz Session',
+				'Participants upon attending the session will receive E-Certificates and can earn MAR Points',
+			],
+		},
+		status: 'open',
+		registration_link: 'https://forms.gle/F951jYQeno4vT8F48',
+		registration_deadline: '2026-08-24T11:59:00+05:30',
+		attendees: 185,
+		bannerImages: ['/webp/event-banners/Engineering-Real-World-Systems.webp'],
+		photos: {
+			folder: 'ACM-Pics-2026_27/aeonix-arijit-das',
+			files: [
+				'DSC06509.webp',
+				'DSC06514.webp',
+				'DSC06519.webp',
+				'DSC06534.webp',
+				'DSC06536.webp',
+				'DSC06602.webp',
+				'IMG 240826 56.webp',
+				'IMG 240826 57.webp',
+				'IMG 260825.webp',
+				'IMG_1456 (1).webp',
+				'IMG_1459.webp',
+			],
+		},
+	},
 	/* ─── 2025-26 ─────────────────────────────────────────────────────── */
+	{
+		title: "Innovista'26: AI for Social Good",
+		type: 'Technical Fest',
+		organizer: 'Heritage Institute of Technology ACM Student Chapter',
+		date: '2026-03-24',
+		displayDate: '24th March 2026',
+		time: '09:00 AM - 05:30 PM',
+		location: 'SV Auditorium, Heritage Institute of Technology',
+		attendees: 165,
+		summary:
+			'A day dedicated to innovation, ideas, and real-world impact. Supported by ACM India under the Activity-Based Funding (ABF) scheme, the event brings together students and innovators to explore how Artificial Intelligence can be leveraged to solve pressing societal challenges.',
+		speakers: [
+			{
+				name: 'Dr. Sriparna Saha',
+				credentials: 'Associate Professor, IIT Patna · ACM India Eminent Speaker',
+				talkTitle:
+					'Multi-Modal Data Integration and Analysis for Cancer Prognosis Using Machine Learning Models',
+			},
+			{
+				name: 'Dr. Soumya Sen',
+				credentials: 'Assistant Professor, University of Calcutta',
+				talkTitle: 'Automation for All: Agentic AI is the Future',
+			},
+		],
+		subEvents: [
+			{
+				title: "IDEAPOLIS'26: Inter-College Ideathon",
+				summary:
+					'A competitive ideathon where teams present AI-driven solutions addressing real-world societal challenges through innovation and creativity.',
+				format: {
+					rounds: [
+						{
+							title: 'Preliminary Round',
+							description:
+								'Teams submit a short project presentation (PDF). Selected teams are shortlisted for the final round.',
+						},
+						{
+							title: 'Final Round',
+							description:
+								"Shortlisted teams present a 10-minute demo and pitch before a panel of judges during INNOVISTA'26.",
+						},
+					],
+					teamSize: 'Teams of 4',
+					judging:
+						'Final evaluation is based on innovation, feasibility, impact, and presentation quality.',
+				},
+			},
+		],
+		prize: {
+			pool: 14000,
+			perks: [
+				'Mementoes and certificates for participants',
+				'Opportunities to interact with speakers, judges, and innovators',
+			],
+		},
+		notes: [
+			'Registration is mandatory for both attendees and IDEAPOLIS participants.',
+			'Teams must submit their preliminary ideas before the deadline to qualify for the final round.',
+			'Participation certificates will be awarded to attendees who attend all sessions.',
+		],
+		status: 'open',
+		bannerImages: ['/webp/event-banners/Innovista.webp', '/webp/event-banners/Ideapolis.webp'],
+		attachments: [
+			{
+				name: 'Innovista Full Program Schedule',
+				url: '/attachments/Innovista26-Full-Program-Schedule.pdf',
+			},
+			{ name: 'Ideapolis PPT Template', url: '/attachments/Ideapolis-PPT-Template.pptx' },
+		],
+		photos: {
+			folder: 'ACM-Pics-2025_26/innovista',
+			files: [
+				'innovista-0.webp',
+				'innovista-1.webp',
+				'innovista-2.webp',
+				'innovista-3.webp',
+				'innovista-4.webp',
+				'innovista-5.webp',
+				'innovista-6.webp',
+				'innovista-7.webp',
+				'innovista-8.webp',
+				'innovista-9.webp',
+				'innovista-10.webp',
+				'innovista-11.webp',
+				'innovista-12.webp',
+				'innovista-13.webp',
+				'innovista-14.webp',
+				'innovista-15.webp',
+				'innovista-16.webp',
+				'innovista-17.webp',
+				'innovista-18.webp',
+				'innovista-19.webp',
+			],
+		},
+	},
+	{
+		title: 'TechTussle',
+		tagline: 'Ideas Collide. Arguments Ignite. Minds Dominate.',
+		type: 'Technical Debate',
+		organizer: 'Heritage Institute of Technology ACM Student Chapter',
+		date: '2026-03-14',
+		displayDate: '14th March 2026',
+		time: '09:30 AM - 12:30 PM',
+		location: 'CME 108, Heritage Institute of Technology',
+		attendees: 54,
+		summary:
+			"An intense technical debate arena under DAKSHH'26, the Annual Techno-Management Fest of HITK. Participants clash with ideas, logic, and reasoning, defending their viewpoints and rethinking the future of technology through structured arguments and powerful rebuttals.",
+		format: {
+			rounds: [
+				{
+					title: 'Oxford-Style Debate',
+					description:
+						'The competition follows an Oxford-style debate structure conducted in English, encouraging clear arguments and strong rebuttals.',
+				},
+				{
+					title: 'Dynamic Rounds',
+					description:
+						'The event progresses through multiple competitive rounds where participants debate emerging technology topics.',
+				},
+				{
+					title: 'Spontaneous Topics',
+					description:
+						"Debate topics are revealed shortly before each round to test participants' spontaneity, preparation, and critical thinking.",
+				},
+			],
+			judging:
+				'Winners are decided based on clarity of arguments, logical structure, reasoning strength, and effectiveness of rebuttals.',
+		},
+		currency: 'INR',
+		entryFee: 100,
+		prize: {
+			pool: 8000,
+			perks: [
+				"Exciting goodies and recognition at DAKSHH'26",
+				'An opportunity to showcase debate, reasoning, and public speaking skills',
+			],
+		},
+		notes: [
+			'Registration is mandatory to participate in the event.',
+			'Seats are limited, and early registration is strongly recommended.',
+		],
+		status: 'open',
+		registration_link: 'https://www.dakshh-hitk.com/events/69973c71fe82b8a0b28321ef',
+		registration_deadline: '2026-03-13T23:59:00+05:30',
+		bannerImages: ['/webp/event-banners/Tech-Tussle.webp'],
+		photos: {
+			folder: 'ACM-Pics-2025_26/techtussle',
+			files: [
+				'techtussle-0.webp',
+				'techtussle-1.webp',
+				'techtussle-2.webp',
+				'techtussle-3.webp',
+				'techtussle-4.webp',
+				'techtussle-5.webp',
+				'techtussle-6.webp',
+				'techtussle-7.webp',
+				'techtussle-8.webp',
+				'techtussle-9.webp',
+				'techtussle-10.webp',
+				'techtussle-11.webp',
+				'techtussle-12.webp',
+				'techtussle-13.webp',
+				'techtussle-14.webp',
+				'techtussle-15.webp',
+				'techtussle-16.webp',
+				'techtussle-17.webp',
+				'techtussle-18.webp',
+				'techtussle-19.webp',
+			],
+		},
+	},
+	{
+		title: "Brainstorm'26",
+		tagline: 'Where Logic Strikes Faster Than Light',
+		type: 'Tech Quiz',
+		organizer: 'Heritage Institute of Technology ACM Student Chapter',
+		date: '2026-03-13',
+		displayDate: '13th March 2026',
+		time: '11:30 AM - 01:30 PM',
+		location: 'ICT Basement Labs, Heritage Institute of Technology',
+		attendees: 61,
+		collaborators: ['DAKSHH: The Annual Techno-Management Fest of HITK', 'IIC-HITK'],
+		summary:
+			"An electrifying flagship challenge under DAKSHH'26, the Annual Techno-Management Fest of HITK. Designed as a high-energy Computer Science showdown, Brainstorm pushes participants beyond traditional quiz or coding formats. Through dynamic, multi-stage rounds, participants tackle challenges that test speed, logic, conceptual depth, and creative problem-solving, making it a true battle of minds.",
+		format: {
+			rounds: [
+				{
+					title: 'Round 1: Rapid Fundamentals',
+					description:
+						'A fast-paced round testing core Computer Science fundamentals and quick problem-solving ability.',
+				},
+				{
+					title: 'Round 2: Applied Concepts',
+					description:
+						'Participants tackle challenges that require applying CS concepts and logical reasoning under time pressure.',
+				},
+				{
+					title: 'Round 3: Core CS Showdown',
+					description:
+						'The final round focuses on deeper Computer Science reasoning and will act as the tie-breaker if scores are equal.',
+				},
+			],
+			judging:
+				'Final rankings will be determined by cumulative performance across all rounds.',
+		},
+		prize: {
+			pool: 10000,
+			perks: [
+				"Exciting goodies and recognition at DAKSHH'26",
+				'An opportunity to showcase your problem-solving skills among the brightest minds on campus',
+			],
+		},
+		notes: [
+			'Registration is mandatory to participate in the event.',
+			'Participants are advised to arrive on time and be ready for a fast-paced competition format.',
+		],
+		status: 'open',
+		registration_link: 'https://www.dakshh-hitk.com/events/69973c71fe82b8a0b28321ee',
+		registration_deadline: '2026-03-12T23:59:00+05:30',
+		bannerImages: ['/webp/event-banners/Brainstorm-2026.webp'],
+		photos: {
+			folder: 'ACM-Pics-2025_26/brainstorm-26',
+			files: [
+				'brainstorm-26-0.webp',
+				'brainstorm-26-1.webp',
+				'brainstorm-26-2.webp',
+				'brainstorm-26-3.webp',
+				'brainstorm-26-4.webp',
+				'brainstorm-26-5.webp',
+				'brainstorm-26-11.webp',
+				'brainstorm-26-6.webp',
+				'brainstorm-26-7.webp',
+				'brainstorm-26-8.webp',
+				'brainstorm-26-9.webp',
+				'brainstorm-26-10.webp',
+			],
+		},
+	},
 	{
 		title: 'Turning the Keyboard into a Musical Instrument',
 		type: 'Technical Talk',
@@ -720,7 +731,6 @@ So the question becomes: when does a pen-and-paper proof of correctness of such 
 			],
 		},
 	},
-
 	/* ─── 2024-25 ─────────────────────────────────────────────────────── */
 	{
 		title: 'Curvature in the Digital World: Theory, Computation, and Applications',
@@ -922,7 +932,6 @@ So the question becomes: when does a pen-and-paper proof of correctness of such 
 		],
 		attendees: 82,
 	},
-
 	/* ─── 2023-24 ─────────────────────────────────────────────────────── */
 	{
 		title: 'Generative A.I. workshop',

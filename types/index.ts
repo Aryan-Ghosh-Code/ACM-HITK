@@ -102,6 +102,8 @@ export interface Event {
 
 	// Registration and media
 	status?: 'open' | 'closed';
+	/** Announce this event in the strip (desktop) and pop-up (phone). Off unless true. */
+	showBanner?: boolean;
 	registration_link?: string;
 	registration_deadline?: string;
 	attendees?: number;
