@@ -603,3 +603,15 @@ export const teamContacts = [
 		image: `${base_url}/Srijit-Roy.webp`,
 	},
 ];
+
+/** Contacts for the Join page: the Membership Head instead of the Web Master. */
+export const joinContacts = [
+	...teamContacts.filter((c) => c.name !== 'Srijit Roy'),
+	{
+		name: 'Debnil Pal',
+		role: 'Membership Head',
+		email: 'debnil.pal.04@gmail.com',
+		linkedinUrl: 'https://www.linkedin.com/in/debnil-pal-960502285',
+		image: `${base_url}/Debnil-Pal.webp`,
+	},
+];

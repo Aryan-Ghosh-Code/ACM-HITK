@@ -15,7 +15,11 @@ const Events = () => {
 	const now = useNow();
 
 	const { list, hasUpcoming } = useMemo(() => {
-		const { upcoming, archive } = splitEvents(upcomingEvents, pastEvents, now ?? 0);
+		const { upcoming, archive } = splitEvents(
+			upcomingEvents.filter((e) => e.showBanner),
+			pastEvents,
+			now ?? 0
+		);
 		if (now !== null && upcoming.length > 0)
 			return { list: upcoming.slice(0, 3), hasUpcoming: true };
 		return { list: (now === null ? pastEvents : archive).slice(0, 3), hasUpcoming: false };

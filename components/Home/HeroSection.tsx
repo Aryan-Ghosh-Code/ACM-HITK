@@ -68,12 +68,13 @@ const HeroSection = () => {
 						{...enter(0.45)}
 						className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl"
 					>
-						The official{' '}
+						The{' '}
 						<span className="font-medium text-foreground">
 							Heritage Institute of Technology ACM Student Chapter
-						</span>
-						, a community of builders, researchers and problem-solvers learning out loud
-						through talks, workshops and competitions.
+						</span>{' '}
+						brings together students who love to build, research and solve problems,
+						learning from experts and from each other through talks, workshops and
+						contests.
 					</motion.p>
 
 					<motion.div {...enter(0.6)} className="mt-10 flex flex-wrap items-center gap-3">

@@ -4,7 +4,6 @@ import { ThemeSwitcher } from '@/components/ThemeSwitcher';
 import { EASE_OUT } from '@/components/motion';
 import { DotField } from '@/components/site/DotField';
 import { NAV_LINKS, isActivePath } from '@/components/site/nav-links';
-import { useBanner } from '@/context/BannerContext';
 import { socialMedia } from '@/data/index';
 import { cn } from '@/lib/utils';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
@@ -49,7 +48,6 @@ export function Navigation() {
 	const [open, setOpen] = React.useState(false);
 	const [scrolled, setScrolled] = React.useState(false);
 	const pathname = usePathname();
-	const { isBannerVisible } = useBanner();
 	const { scrollY } = useScroll();
 
 	useMotionValueEvent(scrollY, 'change', (y) => {
@@ -68,10 +66,7 @@ export function Navigation() {
 	return (
 		<>
 			<motion.header
-				className={cn(
-					'fixed inset-x-0 z-50 transition-[top] duration-300',
-					isBannerVisible ? 'top-0 md:top-[3.5rem]' : 'top-0'
-				)}
+				className={cn('fixed inset-x-0 z-50 transition-[top] duration-300', 'top-0')}
 			>
 				{/* Soft fading backdrop: blurred at the top, dissolving downward */}
 				<div

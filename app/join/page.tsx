@@ -1,11 +1,15 @@
 import { Testimonials } from '@/components/Testimonials';
 import { Stagger, StaggerItem } from '@/components/motion';
+import { TeamContactGrid } from '@/components/site/TeamContactGrid';
 import { CtaBand, PageHeader, SectionHeading } from '@/components/site/sections';
 import { benefits } from '@/data/index';
+import { joinContacts } from '@/data/team';
 import { CHAPTER_EMAIL } from '@/lib/events';
-import { Mail } from 'lucide-react';
+import { ArrowUpRight, Mail } from 'lucide-react';
 
 export const metadata = { title: 'Join Us' };
+
+const JOIN_MAIL = `mailto:${CHAPTER_EMAIL}?subject=${encodeURIComponent('Joining the HITK ACM Student Chapter')}`;
 
 export default function JoinPage() {
 	return (
@@ -73,13 +77,36 @@ export default function JoinPage() {
 				</Stagger>
 			</section>
 
+			<section className="border-t border-border bg-secondary/50">
+				<div className="container-page py-24 md:py-28">
+					<SectionHeading
+						index="02"
+						eyebrow="How to join"
+						title="Get in touch."
+						highlight={['touch']}
+						description="Mail the chapter with your name, department and year, or reach one of the core team below."
+					/>
+					<a
+						href={JOIN_MAIL}
+						className="group inline-flex h-14 items-center gap-3 rounded-full bg-primary px-7 text-base font-medium text-primary-foreground transition-colors hover:bg-foreground hover:text-background"
+					>
+						<Mail className="h-5 w-5" />
+						{CHAPTER_EMAIL}
+						<ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+					</a>
+					<div className="mt-16">
+						<TeamContactGrid contacts={joinContacts} />
+					</div>
+				</div>
+			</section>
+
 			<Testimonials />
 
 			<CtaBand
 				eyebrow="Start here"
 				title="Ready to start your journey?"
 				description="Join hundreds of students who have grown their skills and careers through the chapter."
-				primary={{ label: 'Talk to the team', href: '/contact' }}
+				primary={{ label: 'Contact the core team', href: '/contact' }}
 				secondary={{ label: 'See our events', href: '/events' }}
 			/>
 		</>

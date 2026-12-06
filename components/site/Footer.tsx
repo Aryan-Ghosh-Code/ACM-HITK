@@ -107,9 +107,9 @@ export function Footer() {
 						<Logo inverted />
 					</Link>
 					<p className="mt-5 hidden text-sm leading-relaxed text-ink-foreground/60 sm:block">
-						The official student chapter of the Association for Computing Machinery at
-						Heritage Institute of Technology, Kolkata. Talks, workshops, competitions
-						and a community of people who like to compute, since 2011.
+						The student chapter of the Association for Computing Machinery at Heritage
+						Institute of Technology, Kolkata. Talks, workshops, competitions and a
+						community of people who like to compute, since 2011.
 					</p>
 					<div className="mt-5 flex gap-2 sm:mt-6">
 						{socialMedia.map((s) => (
