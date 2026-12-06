@@ -20,7 +20,7 @@ export interface Meet {
 export const meets: Meet[] = [
 	{
 		title: 'ACM Annual Regional Meet 2026',
-		date: 'January 2026',
+		date: '31 January 2026',
 		month: 'January 2026',
 		venue: 'TCS Wanderers Park, Kolkata',
 		host: 'ACM India, East & North-East Region',
