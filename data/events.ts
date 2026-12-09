@@ -1,5 +1,8 @@
 import { Event } from '@/types';
 
+
+
+
 export const upcomingEvents: Event[] = [
 	/* Placeholder: replace with the real event once it is confirmed. */
 	{
@@ -249,8 +252,14 @@ So the question becomes: when does a pen-and-paper proof of correctness of such 
 		],
 		prize: {
 			pool: 14000,
+			breakdown: [
+				{ position: '1st Place', amount: 8000 },
+				{ position: '2nd Place', amount: 4000 },
+				{ position: '3rd Place', amount: 2000 },
+			],
 			perks: [
 				'Mementoes and certificates for participants',
+				'Exciting ACM Branded Goodies for winners',
 				'Opportunities to interact with speakers, judges, and innovators',
 			],
 		},
@@ -331,6 +340,10 @@ So the question becomes: when does a pen-and-paper proof of correctness of such 
 		entryFee: 100,
 		prize: {
 			pool: 8000,
+			breakdown: [
+				{ position: '1st Place', amount: 5000 },
+				{ position: '2nd Place', amount: 3000 },
+			],
 			perks: [
 				"Exciting goodies and recognition at DAKSHH'26",
 				'An opportunity to showcase debate, reasoning, and public speaking skills',
@@ -406,6 +419,11 @@ So the question becomes: when does a pen-and-paper proof of correctness of such 
 		},
 		prize: {
 			pool: 10000,
+			breakdown: [
+				{ position: '1st Place', amount: 5000 },
+				{ position: '2nd Place', amount: 3000 },
+				{ position: '3rd Place', amount: 2000 },
+			],
 			perks: [
 				"Exciting goodies and recognition at DAKSHH'26",
 				'An opportunity to showcase your problem-solving skills among the brightest minds on campus',
@@ -444,6 +462,7 @@ So the question becomes: when does a pen-and-paper proof of correctness of such 
 		date: '23 December 2025',
 		displayDate: '23rd December 2025',
 		time: '11:30 AM onwards',
+		attendees: 42,
 		location: 'ICT 312, Heritage Institute of Technology',
 		session: '2025-26',
 		summary:
@@ -489,6 +508,7 @@ So the question becomes: when does a pen-and-paper proof of correctness of such 
 		displayDate: '5th November 2025',
 		time: '2:45 PM to 5:00 PM',
 		location: 'SV Auditorium, Heritage Institute of Technology',
+		attendees: 348,
 		session: '2025-26',
 		summary:
 			'An afternoon of innovation and inspiration: a Tech Talk by AWS professionals, an interactive orientation to the world of ACM, and a thrilling Extempore showdown on cutting-edge tech themes, all leading up to a valedictory celebration honoring the finest minds on campus.',
@@ -677,8 +697,9 @@ So the question becomes: when does a pen-and-paper proof of correctness of such 
 		organizer: 'Heritage Institute of Technology ACM Student Chapter',
 		date: '8 August 2025',
 		displayDate: '8th August 2025',
+		attendees: 92,
 		time: '2:30 PM to 5:00 PM',
-		location: 'The Heritage Academy Auditorium',
+		location: 'THA Auditorium, The Heritage Academy',
 		session: '2025-26',
 		summary:
 			"Ever wondered if it's possible to design a program that can predict what another program will do? At first glance, it might sound like a thrilling possibility, but as you'll discover, there's a fascinating twist. An interactive workshop on the Halting Problem.",
@@ -705,7 +726,7 @@ So the question becomes: when does a pen-and-paper proof of correctness of such 
 				description: 'Wrap up the event with a final thought.',
 			},
 		],
-		prize: { perks: ['Exclusive rewards for top performers', 'Networking opportunities'] },
+		prize: { perks: ['Exclusive ACM Branded Goodies for top performers', 'Networking Opportunities'] },
 		notes: ['Registration is free but mandatory. Limited seats available!'],
 		status: 'closed',
 		registration_link: 'https://forms.gle/bdc6NkxPgExRPEsw5',
