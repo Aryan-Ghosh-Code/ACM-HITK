@@ -329,28 +329,95 @@ export const pastMembers: TeamMember[] = [
 	},
 	{
 		type: 'alumni_student',
-		name: 'Devjit Sarkar',
-		roleAtACMHITK: 'Joint Secretary(2024-2025)',
+		name: 'Sagnik Pramanik',
+		roleAtACMHITK: 'Chair(2025-2026), Secretary(2024-2025)',
 		roleAtHITK: "CSE'26",
-		currentRole: 'Summer Intern, Hyland',
-		image: '/webp/past-members/Devjit-Sarkar.webp',
-		bio: "I am a 4th-year Computer Science student currently preparing for my Master's while actively seeking opportunities in the tech industry. As the Joint Secretary of Heritage Institute of Technology ACM Student Chapter, I contributed by designing event flyers and overseeing the successful execution of Brainstorm 2025. My involvement has helped strengthen the chapter’s outreach and event planning efforts.",
-		achievements: `I have achieved four 10.0 SGPAs over six semesters, reflecting my consistent academic performance. I'm currently contributing to a JNI-based reimplementation of the Phoenix OCR engine for text and table extraction, an effort I'm particularly proud of under my internship at Hyland, Kolkata. Additionally, I was part of the winning team at the National Hackathon StatusCode1, hosted by IIIT-Kalyani at IISER-Kolkata, a testament to our teamwork and technical innovation. Winner of ACM's Flagship event BrainStorm in 2023, and 2024`,
+		currentRole: 'Forward Deployed Engineer, sync. labs (YC W24)',
+		image: '/webp/past-members/Sagnik-Pramanik.webp',
+		bio: 'Sagnik graduated with a passion for building impactful, real-world solutions at the intersection of AI, software, and embedded systems. He has worked with multiple US-based companies, also contributing to large-scale projects of the U.S. government and healthcare sectors. A 5x LinkedIn Top Voice in various domains, he holds certifications from Google, AWS, DeepLearning.AI, Stanford University, Imperial College London, and more. He served as the Secretary of ACM-HITK 2024-2025 and led the chapter as its Chair.',
+		achievements: null,
 		socials: [
 			{
 				name: 'Email',
-				url: 'mailto:sardevjit7203@gmail.com',
+				url: 'mailto:sagnikpramanik95@gmail.com',
 				icon: <Mail className="h-5 w-5" />,
 			},
 			{
 				name: 'LinkedIn',
-				url: 'https://www.linkedin.com/in/devjit-sarkar-5185b123b/',
+				url: 'https://www.linkedin.com/in/sagnik-pramanik/',
 				icon: <Linkedin className="h-5 w-5" />,
 			},
 			{
 				name: 'Github',
-				url: 'https://github.com/devjit-sarkar',
+				url: 'https://github.com/sagnik-p',
 				icon: <Github className="h-5 w-5" />,
+			},
+		],
+	},
+	{
+		type: 'alumni_student',
+		name: 'Ankita Roy',
+		roleAtACMHITK: 'Board Member(2025-2026)',
+		roleAtHITK: "AIML'26",
+		image: '/webp/past-members/Ankita-Roy.webp',
+		bio: 'Ankita is an AIML student at Heritage Institute of Technology with a focus on machine learning and computational mathematics, and an avid reader of both fiction and non-fiction. She served on the board of ACM-HITK in 2025-2026, representing the chapter at ACM events and co-leading its hands-on sessions.',
+		achievements:
+			'Presented the Heritage Institute of Technology ACM Student Chapter at the ACM Winter Meet at TCS, Kolkata. Co-led a hands-on session on building your own chatbot.',
+		socials: [
+			{
+				name: 'Email',
+				url: 'mailto:roy864ankita@gmail.com',
+				icon: <Mail className="h-5 w-5" />,
+			},
+			{
+				name: 'LinkedIn',
+				url: 'https://www.linkedin.com/in/ankita-roy-399367319',
+				icon: <Linkedin className="h-5 w-5" />,
+			},
+		],
+	},
+	{
+		type: 'alumni_student',
+		name: 'Debajit Guha',
+		roleAtACMHITK: 'Board Member(2025-2026)',
+		roleAtHITK: "CSE'27",
+		image: '/webp/past-members/Debajit-Guha.webp',
+		bio: 'Debajit is a Computer Science and Engineering student at Heritage Institute of Technology working on image recognition and deep learning, with a published paper in Springer LNCS and a research fellowship from the Indian Academy of Sciences. He also builds for the web. He served on the board of ACM-HITK in 2025-2026, helping connect the chapter with industry.',
+		achievements:
+			'Co-author of a paper presented at ICAA 2025 and published in Springer LNCS. Summer Research Fellow under the SRFP offered by the Indian Academy of Sciences, Bangalore. Presented a paper on lung disease detection using chest X-rays at ARET 2025 by Hinweis Research.',
+		socials: [
+			{
+				name: 'Email',
+				url: 'mailto:debajit.guha.cse27@heritageit.edu.in',
+				icon: <Mail className="h-5 w-5" />,
+			},
+			{
+				name: 'LinkedIn',
+				url: 'https://www.linkedin.com/in/debajit-guha-77a0ab28b',
+				icon: <Linkedin className="h-5 w-5" />,
+			},
+		],
+	},
+	{
+		type: 'alumni_student',
+		name: 'Debeshee Sen',
+		roleAtACMHITK: 'Board Member(2025-2026)',
+		roleAtHITK: "CSE'27",
+		currentRole: 'ACM India SIGKDD Uplink Intern 2026, IISER Pune',
+		image: '/webp/past-members/Debeshee-Sen.webp',
+		bio: 'Debeshee is a Computer Science and Engineering student at Heritage Institute of Technology working at the intersection of machine learning, deep learning and the mathematical foundations of ML, with experience in full-stack web development. She was selected by ACM India for its SIGKDD Uplink Internship Program 2026, and is interning at IISER Pune. She served on the board of ACM-HITK in 2025-2026, driving its ML and Data Science initiatives and helping plan its events.',
+		achievements:
+			'Selected by ACM India for the Uplink Internship Program 2026, run by IKDD, the ACM India Special Interest Group on Knowledge Discovery and Data Mining (SIGKDD), working under the mentorship of Prof. Leelavati Narlikar at IISER Pune on the project "Exploring Splice Sites", which sits at the intersection of computational biology, machine learning and bioinformatics.',
+		socials: [
+			{
+				name: 'Email',
+				url: 'mailto:debeshee.sen.cse27@heritageit.edu.in',
+				icon: <Mail className="h-5 w-5" />,
+			},
+			{
+				name: 'LinkedIn',
+				url: 'https://www.linkedin.com/in/debeshee-sen-31857527a',
+				icon: <Linkedin className="h-5 w-5" />,
 			},
 		],
 	},
