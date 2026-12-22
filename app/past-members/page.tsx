@@ -2,12 +2,27 @@ import { TeamMemberCard } from '@/components/TeamMemberCard';
 import { Stagger, StaggerItem } from '@/components/motion';
 import { CtaBand, PageHeader, SectionHeading } from '@/components/site/sections';
 import { pastMembers } from '@/data/index';
+import { TeamMember } from '@/types';
 
 export const metadata = { title: 'Past Members' };
 
+/** Last year a member held a role, read from roleAtACMHITK, e.g. "Chair(2024-25)" gives 2025. */
+function lastYear(m: TeamMember) {
+	let last = 0;
+	for (const [, from, to] of Array.from(
+		m.roleAtACMHITK.matchAll(/(\d{4})(?:\s*-\s*(\d{2,4}))?/g)
+	)) {
+		const end = to ? Number(to.length === 2 ? from.slice(0, 2) + to : to) : Number(from);
+		last = Math.max(last, end);
+	}
+	return last;
+}
+
+const newestFirst = (a: TeamMember, b: TeamMember) => lastYear(b) - lastYear(a);
+
 export default function PastMembersPage() {
-	const alumniFaculty = pastMembers.filter((m) => m.type === 'alumni_faculty').reverse();
-	const alumniStudents = pastMembers.filter((m) => m.type === 'alumni_student');
+	const alumniFaculty = pastMembers.filter((m) => m.type === 'alumni_faculty').sort(newestFirst);
+	const alumniStudents = pastMembers.filter((m) => m.type === 'alumni_student').sort(newestFirst);
 
 	return (
 		<>

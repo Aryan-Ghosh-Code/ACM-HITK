@@ -250,6 +250,7 @@ function PosterZoom({
 						alt={`${title}, poster ${index + 1}`}
 						initial={{ scale: 0.92, opacity: 0 }}
 						animate={{ scale: 1, opacity: 1 }}
+						exit={{ scale: 0.96, opacity: 0 }}
 						transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
 						className="max-h-full max-w-full rounded-md object-contain"
 						onClick={(e) => e.stopPropagation()}
@@ -294,13 +295,18 @@ function PosterZoom({
 	);
 }
 
-export function EventModal({ isOpen, onClose, event }: EventModalProps) {
+export function EventModal({ isOpen, onClose, event: incoming }: EventModalProps) {
+	// Keep the last event while the dialog plays its closing animation.
+	const [event, setEvent] = useState(incoming);
+	useEffect(() => {
+		if (incoming) setEvent(incoming);
+	}, [incoming]);
 	const [now, setNow] = useState<number | null>(null);
 	const [zoom, setZoom] = useState<number | null>(null);
 	useEffect(() => {
 		setNow(Date.now());
 		setZoom(null);
-	}, [isOpen, event]);
+	}, [isOpen, incoming]);
 
 	if (!event) return null;
 

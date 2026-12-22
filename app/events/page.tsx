@@ -19,6 +19,7 @@ import {
 	isRegistrationOpen,
 	parseEventDate,
 	searchText,
+	isDateTBA,
 	sessionOf,
 	speakerNames,
 	splitEvents,
@@ -76,7 +77,13 @@ function FeaturedEvent({
 						<TypeTag>{event.type}</TypeTag>
 					</div>
 					<h3 className="mt-6 font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-						{event.title.trim()}
+						<button
+							type="button"
+							onClick={() => onSelect(event)}
+							className="text-left transition-colors hover:text-primary"
+						>
+							{event.title.trim()}
+						</button>
 					</h3>
 					{cardText(event) && (
 						<p className="mt-5 line-clamp-4 max-w-xl leading-relaxed text-muted-foreground">
@@ -122,8 +129,8 @@ function FeaturedEvent({
 					</dl>
 				</div>
 				<div className="space-y-6">
-					{date && <Countdown target={date} />}
-					<div className="flex flex-wrap gap-3">
+					{date && !isDateTBA(event) && <Countdown target={date} />}
+					<div className="flex flex-wrap items-center gap-3">
 						{open && (
 							<ButtonLink href={event.registration_link!} external variant="primary">
 								Register now
@@ -132,7 +139,7 @@ function FeaturedEvent({
 						<button
 							type="button"
 							onClick={() => onSelect(event)}
-							className="group inline-flex h-12 items-center gap-2 rounded-full border border-border px-6 text-sm font-medium transition-colors hover:border-foreground"
+							className="group ml-auto hidden h-12 items-center gap-2 rounded-full border border-border px-6 text-sm font-medium transition-colors hover:border-foreground lg:inline-flex"
 						>
 							Full details
 							<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

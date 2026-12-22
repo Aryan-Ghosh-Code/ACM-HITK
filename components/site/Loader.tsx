@@ -177,7 +177,7 @@ export function Loader() {
 								</motion.p>
 							</div>
 							<div className="font-mono text-5xl font-medium tabular-nums leading-none sm:text-7xl">
-								{String(count).padStart(3, '0')}
+								{count}%
 							</div>
 						</div>
 
