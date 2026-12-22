@@ -106,7 +106,7 @@ export function Footer() {
 					<Link href="/" aria-label="Home">
 						<Logo inverted />
 					</Link>
-					<p className="mt-5 hidden text-sm leading-relaxed text-ink-foreground/60 sm:block">
+					<p className="mt-5 hidden text-sm leading-relaxed text-ink-foreground/60 sm:block text-justify">
 						The student chapter of the Association for Computing Machinery at Heritage
 						Institute of Technology, Kolkata. Talks, workshops, competitions and a
 						community of people who like to compute, since 2011.

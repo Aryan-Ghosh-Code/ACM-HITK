@@ -61,6 +61,11 @@ export function splitEvents(upcoming: Event[], past: Event[], now: number) {
 	return { upcoming: next, archive };
 }
 
+/** True while the date is not announced yet, i.e. displayDate says TBA or TBD. */
+export function isDateTBA(event: Event) {
+	return /\bTB[AD]\b/i.test(event.displayDate ?? '');
+}
+
 export function formatShortDate(event: Event) {
 	const d = parseEventDate(event.date);
 	if (!d) return event.displayDate || event.date;

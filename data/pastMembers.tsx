@@ -1,5 +1,5 @@
 import { TeamMember } from '@/types';
-import { Mail, Linkedin, Github, Globe } from 'lucide-react';
+import { Mail, Linkedin, Github, Globe, Twitter } from 'lucide-react';
 
 export const pastMembers: TeamMember[] = [
 	{
@@ -334,8 +334,9 @@ export const pastMembers: TeamMember[] = [
 		roleAtHITK: "CSE'26",
 		currentRole: 'Forward Deployed Engineer, sync. labs (YC W24)',
 		image: '/webp/past-members/Sagnik-Pramanik.webp',
-		bio: 'Sagnik graduated with a passion for building impactful, real-world solutions at the intersection of AI, software, and embedded systems. He has worked with multiple US-based companies, also contributing to large-scale projects of the U.S. government and healthcare sectors. A 5x LinkedIn Top Voice in various domains, he holds certifications from Google, AWS, DeepLearning.AI, Stanford University, Imperial College London, and more. He served as the Secretary of ACM-HITK 2024-2025 and led the chapter as its Chair.',
-		achievements: null,
+		bio: 'Sagnik Pramanik is a Forward Deployed Engineer at sync. labs (YC W24) and a Computer Science and Engineering graduate from HITK, class of 2026. He builds real-world solutions at the intersection of AI, software, and embedded systems, and has worked on U.S. government projects as well as healthcare projects in the U.S. and the U.K. At ACM-HITK, he served as Secretary (2024-2025) before leading the chapter as Chair (2025-2026).',
+		achievements:
+			"Winner of India's Largest Student Hackathon - HackNITR 5.0; 2x Research Papers Published; 5x LinkedIn Top Voice; certified by Google, AWS, Stanford, DeepLearning.ai and more",
 		socials: [
 			{
 				name: 'Email',
@@ -352,17 +353,22 @@ export const pastMembers: TeamMember[] = [
 				url: 'https://github.com/sagnik-p',
 				icon: <Github className="h-5 w-5" />,
 			},
+			{
+				name: 'X/Twitter',
+				url: 'https://x.com/sagnikpramanik',
+				icon: <Twitter className="h-5 w-5" />,
+			},
 		],
 	},
 	{
 		type: 'alumni_student',
 		name: 'Ankita Roy',
-		roleAtACMHITK: 'Board Member(2025-2026)',
+		roleAtACMHITK: 'Board Member(2024-2026)',
+		currentRole: 'M. Tech, CSE, IIT Delhi; Teaching Assistant, IIT Delhi',
 		roleAtHITK: "AIML'26",
 		image: '/webp/past-members/Ankita-Roy.webp',
-		bio: 'Ankita is an AIML student at Heritage Institute of Technology with a focus on machine learning and computational mathematics, and an avid reader of both fiction and non-fiction. She served on the board of ACM-HITK in 2025-2026, representing the chapter at ACM events and co-leading its hands-on sessions.',
-		achievements:
-			'Presented the Heritage Institute of Technology ACM Student Chapter at the ACM Winter Meet at TCS, Kolkata. Co-led a hands-on session on building your own chatbot.',
+		bio: 'Ankita is interested in AI and machine learning, computational mathematics and solving puzzles. An avid reader of both fiction and non-fiction, she also loves watching movies and web shows. She served on the board of ACM-HITK for two years, 2024-2026, representing the chapter at ACM events and co-leading its hands-on sessions.',
+		achievements: 'CAT 2025: 96.36 percentile. GATE 2026: AIR 413, score 788.',
 		socials: [
 			{
 				name: 'Email',
@@ -380,11 +386,12 @@ export const pastMembers: TeamMember[] = [
 		type: 'alumni_student',
 		name: 'Debajit Guha',
 		roleAtACMHITK: 'Board Member(2025-2026)',
+		currentRole: 'Research Intern, VP Lab, IIT Madras',
 		roleAtHITK: "CSE'27",
 		image: '/webp/past-members/Debajit-Guha.webp',
-		bio: 'Debajit is a Computer Science and Engineering student at Heritage Institute of Technology working on image recognition and deep learning, with a published paper in Springer LNCS and a research fellowship from the Indian Academy of Sciences. He also builds for the web. He served on the board of ACM-HITK in 2025-2026, helping connect the chapter with industry.',
+		bio: 'Debajit is a final-year B.Tech student in Computer Science and Engineering at Heritage Institute of Technology with a strong foundation in Computer Science fundamentals and a passion for research in Deep Learning and AI. His primary interests lie in AI-ML Research, Data Structures & Algorithms, and software engineering. He has hands-on experience with modern technologies including Python, PyTorch, TensorFlow, Git, GitHub, Docker, and MySQL while continuously exploring emerging tools technologies that aid in research and development. Through academic projects and internships, Debajit has strengthened his problem-solving abilities, and research intuition. He aspires to leverage his technical expertise, and analytical thinking to develop impactful, and novel approaches that solve meaningful real-world problems in AI-ML, while continuously growing as an AI-ML engineer.',
 		achievements:
-			'Co-author of a paper presented at ICAA 2025 and published in Springer LNCS. Summer Research Fellow under the SRFP offered by the Indian Academy of Sciences, Bangalore. Presented a paper on lung disease detection using chest X-rays at ARET 2025 by Hinweis Research.',
+			'Debajit has previously served as a Board Member for the Heritage Institute of Technology ACM Student Chapter (25-26). He has co-organised multiple events throughout the session; ACM Innovista, Welcome.yml to be named a few. He was one of the members to attend the ACM Annual Regional Meet (ARM) 2026 representing Heritage Institute of Technology. He has worked as a Research Intern under Dr. Sukhendu Das at VP Lab, IIT Madras, where he has developed a Deep Learning framework for an Open world ML problem featuring Generalized Category Discovery.',
 		socials: [
 			{
 				name: 'Email',
